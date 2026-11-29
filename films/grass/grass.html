@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}svg{position:absolute;left:0;top:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(95% 62% at 50% 52%,transparent 50%,rgba(40,10,30,.55) 100%)}
+</style></head><body>
+<svg id="sv" width="1080" height="1920"><defs>
+ <filter id="rimD" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#1a1216"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="rim" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#1a1216"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="fg"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="far"><feGaussianBlur stdDeviation="2.2"/></filter>
+ <filter id="bshadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5a1f3a" flood-opacity=".35"/></filter>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7e7a"/><stop offset=".45" stop-color="#ffab86"/><stop offset=".8" stop-color="#ffd7a6"/><stop offset="1" stop-color="#ffe9c4"/></linearGradient>
+ <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffb07a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2d0" stop-opacity=".28"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a0e2c" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc49a" stop-opacity="0"/><stop offset="1" stop-color="#ffd3a8" stop-opacity=".7"/></linearGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a63"/><stop offset="1" stop-color="#3d3048"/></linearGradient>
+ <linearGradient id="walk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b99a"/><stop offset="1" stop-color="#d79c86"/></linearGradient>
+ <linearGradient id="lam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#e08a00"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".35"/><stop offset="1" stop-color="#3b2a52" stop-opacity=".25"/></linearGradient>
+ <radialGradient id="phG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".6"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="shad" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a1838" stop-opacity=".45"/><stop offset="1" stop-color="#4a1838" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="redG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".8"/><stop offset="1" stop-color="#ff4d4d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rays" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c0" stop-opacity=".35"/><stop offset="1" stop-color="#fff0c0" stop-opacity="0"/></linearGradient>
+</defs><g id="w"></g></svg>
+<div id="vig"></div><div id="grain"></div>
+<script src="../tomorrow/man.js"></script>
+<script src="../tomorrow/rig.js"></script>
+<script src="../parents/figlib.js"></script>
+<script src="../parents/anim.js"></script>
+<script>
+const WHITE="#f7f3ea", DK="#1a1216";
+const SW=1450, RF=1610, RN=1725;            /* sidewalk feet, far lane, near lane */
+const ST=(s,g=SW)=>g-168*s;
+function wfig(P){const r=fig(P.x,P.y,P.s,Object.assign({col:WHITE},P),P.dir);
+  r.s=r.s.replaceAll('url(#rim)','url(#rimD)').replaceAll('#efe8d6',DK).replaceAll('#8b9098','#5a4a50'); return r;}
+const shadow=(x,g,s,w=1)=>`<ellipse cx="${x-28*s}" cy="${g+4}" rx="${92*s*w}" ry="${11*s}" fill="url(#shad)"/>`;
+/* head-local group: (0,0)=head centre, +x = facing side */
+const HG=(r,P,inner)=>`<g transform="translate(${f(r.C)}) scale(${P.s*P.dir} ${P.s}) rotate(${P.lean+P.hunch+P.tilt})">${inner}</g>`;
+const MOUTH={frown:`<path d="M9 31 Q20 22 31 31" stroke="${DK}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+ smile:`<path d="M7 21 Q20 35 33 21" stroke="${DK}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+ flat:`<path d="M11 27 L29 27" stroke="${DK}" stroke-width="4.5" stroke-linecap="round"/>`,
+ o:`<ellipse cx="20" cy="27" rx="6" ry="8" fill="${DK}"/>`,
+ wow:`<ellipse cx="20" cy="28" rx="9" ry="12" fill="${DK}"/>`,
+ pant:`<ellipse cx="21" cy="28" rx="8" ry="7" fill="${DK}"/>`};
+const sweat=(k=1,ph=0)=>`<path d="M-30 ${-34+ph} q8 14 0 20 q-8 -6 0 -20" fill="#8fd3ff" opacity="${k}" stroke="${DK}" stroke-width="2"/>`;
+const happyEyes=`<path d="M0 4 Q6 -4 12 4 M24 4 Q30 -4 36 4" stroke="${DK}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+const CAP=`<path d="M-49 -6 Q-48 -60 2 -60 Q46 -56 49 -8 Z" fill="#e8484f" stroke="${DK}" stroke-width="4"/><path d="M28 -14 Q72 -20 86 -6 L36 -2 Z" fill="#c2323a" stroke="${DK}" stroke-width="4"/><circle cx="0" cy="-60" r="6" fill="#c2323a"/>`;
+const HELMET=`<path d="M-52 -2 Q-50 -66 6 -66 Q54 -60 56 -4 Z" fill="#2fbf71" stroke="${DK}" stroke-width="4"/><path d="M-30 -48 L-8 -56 M0 -58 L22 -54 M30 -46 L44 -34" stroke="#1d7f4a" stroke-width="7" stroke-linecap="round"/><path d="M40 -10 L66 -12" stroke="${DK}" stroke-width="5" stroke-linecap="round"/>`;
+const SHADES=`<path d="M-6 -8 L40 -8 L38 8 Q30 13 22 8 L18 0 L14 8 Q4 13 -4 8 Z" fill="#141018"/><path d="M2 -4 L10 -4" stroke="#7aa8ff" stroke-width="3"/><path d="M-30 -40 Q0 -62 44 -36 Q12 -50 -30 -30 Z" fill="#2b1f2a"/>`;
+const BEANIE=`<path d="M-48 -4 Q-46 -64 0 -64 Q46 -62 48 -4 Z" fill="#f2b134" stroke="${DK}" stroke-width="4"/><rect x="-52" y="-16" width="104" height="18" rx="8" fill="#d8922a" stroke="${DK}" stroke-width="4"/><circle cx="0" cy="-66" r="10" fill="#d8922a" stroke="${DK}" stroke-width="3"/>`;
+function backpack(r,P){const s=P.s,d=P.dir,S=r.S; const x=S[0]-40*s*d, y=S[1]+44*s;
+  return `<g filter="url(#rimD)"><rect x="${x-30*s}" y="${y-46*s}" width="${60*s}" height="${96*s}" rx="${18*s}" fill="#3f6fe0"/></g><rect x="${x-20*s}" y="${y+8*s}" width="${40*s}" height="${30*s}" rx="${8*s}" fill="#2e55b8"/>`;}
+
+/* ---------------- world ---------------- */
+const PAL=["#2f8f9d","#e07a5f","#f2cc8f","#7a5c8f","#3d8bd4","#e9a23b","#c75b7a"];
+const BLD=[]; {let x=-1600,i=0; while(x<5200){const w=260+hash(i*3.1)*220; if(x+w>2860&&x<3330){x=3330;continue;}
+  BLD.push({x,w,h:520+hash(i*7.7)*380,c:PAL[i%PAL.length],k:i}); x+=w+8; i++;}}
+function building(b){const {x,w,h,c,k}=b, y0=SW-30-h; let s=`<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="${c}"/>`;
+  s+=`<rect x="${x}" y="${y0}" width="${w}" height="${h}" fill="url(#bsh)"/><rect x="${x+w-14}" y="${y0}" width="14" height="${h}" fill="#000" opacity=".12"/>`;
+  s+=`<rect x="${x-6}" y="${y0-16}" width="${w+12}" height="20" fill="#000" opacity=".18"/>`;
+  const cols=Math.max(2,Math.floor(w/90)), gx=w/cols;
+  for(let r=0;r*120<h-300;r++) for(let q=0;q<cols;q++){const lit=hash(k*13+r*5+q)>.62;
+    s+=`<rect x="${x+q*gx+gx*.22}" y="${y0+40+r*120}" width="${gx*.56}" height="74" rx="6" fill="${lit?"#ffe39a":"#4a3a5c"}" opacity="${lit?.95:.55}"/><rect x="${x+q*gx+gx*.18}" y="${y0+112+r*120}" width="${gx*.64}" height="8" fill="#000" opacity=".15"/>`;}
+  /* shop floor */
+  const aw=PAL[(k+3)%PAL.length];
+  s+=`<rect x="${x+20}" y="${SW-200}" width="${w-40}" height="160" rx="6" fill="#ffe7b8" opacity=".85"/><rect x="${x+20}" y="${SW-200}" width="${w-40}" height="160" rx="6" fill="#3a2440" opacity=".35"/>`;
+  s+=`<path d="M${x+8} ${SW-230} L${x+w-8} ${SW-230} L${x+w+6} ${SW-180} L${x-6} ${SW-180} Z" fill="${aw}"/><path d="M${x-6} ${SW-180} L${x+w+6} ${SW-180}" stroke="#000" stroke-opacity=".2" stroke-width="6"/>`;
+  return s;}
+function cafe(){const x=2860,w=470,y0=SW-30-640; let s=`<rect x="${x}" y="${y0}" width="${w}" height="640" fill="#fbe3c7"/><rect x="${x}" y="${y0}" width="${w}" height="640" fill="url(#bsh)"/>`;
+  for(let q=0;q<3;q++) s+=`<rect x="${x+40+q*140}" y="${y0+50}" width="110" height="150" rx="55" fill="#ffe39a"/><rect x="${x+40+q*140}" y="${y0+50}" width="110" height="150" rx="55" fill="none" stroke="#b8765a" stroke-width="8"/>`;
+  s+=`<rect x="${x+30}" y="${SW-250}" width="${w-60}" height="220" rx="8" fill="#ffd98a"/><rect x="${x+30}" y="${SW-250}" width="${w-60}" height="220" rx="8" fill="#6b3a2c" opacity=".25"/>`;
+  for(let i=0;i<6;i++) s+=`<circle cx="${x+70+i*68}" cy="${SW-300}" r="7" fill="#fff1b0"/><circle cx="${x+70+i*68}" cy="${SW-300}" r="22" fill="url(#glow)"/>`;
+  /* striped awning */
+  let st=""; for(let i=0;i<10;i++){const a=x-14+i*(w+28)/10; st+=`<path d="M${a} ${SW-360} L${a+(w+28)/10} ${SW-360} L${a+(w+28)/10+4} ${SW-280} L${a+4} ${SW-280} Z" fill="${i%2?"#fff7ea":"#e8484f"}"/>`;}
+  s+=st+`<path d="M${x-10} ${SW-280} ${Array.from({length:10},(_,i)=>`Q${x-10+(i+.5)*(w+28)/10} ${SW-252} ${x-10+(i+1)*(w+28)/10} ${SW-280}`).join(" ")}" fill="#e8484f"/>`;
+  s+=`<rect x="${x+130}" y="${SW-450}" width="210" height="70" rx="35" fill="#2b1a2e"/>`+T_(x+235,SW-400,"CAFÉ",44,{c:"#ffd27a",w:900,ls:8});
+  return s;}
+function skyline(){let s="";for(let i=0;i<40;i++){const x=-2200+i*230+hash(i)*60, h=420+hash(i+3)*700, w=150+hash(i+9)*120;
+  s+=`<rect x="${x}" y="${SW-60-h}" width="${w}" height="${h}" fill="${i%2?"#d98a8f":"#c97a8c"}"/>`;
+  for(let r=0;r<h/90-1;r++) if(hash(i*9+r)>.55) s+=`<rect x="${x+w*.3}" y="${SW-30-h+r*90}" width="${w*.4}" height="26" fill="#ffd9a0" opacity=".55"/>`;}
+  return s+`<rect x="-3000" y="${SW-1300}" width="9000" height="1300" fill="url(#haze)"/>`;}
+function lampPost(x){return `<rect x="${x-7}" y="${SW-560}" width="14" height="590" fill="#3a2a44"/><path d="M${x} ${SW-560} Q${x} ${SW-610} ${x+60} ${SW-610}" stroke="#3a2a44" stroke-width="12" fill="none"/><rect x="${x+46}" y="${SW-618}" width="44" height="18" rx="6" fill="#3a2a44"/><ellipse cx="${x+68}" cy="${SW-598}" rx="60" ry="30" fill="url(#glow)" opacity=".7"/>`;}
+function tree(x){return `<rect x="${x-60}" y="${SW-60}" width="120" height="80" rx="10" fill="#8a5a8c"/><rect x="${x-8}" y="${SW-260}" width="16" height="210" fill="#6b4232"/><g filter="url(#bshadow)"><circle cx="${x}" cy="${SW-320}" r="100" fill="#3fa36b"/><circle cx="${x-60}" cy="${SW-270}" r="70" fill="#4cb878"/><circle cx="${x+62}" cy="${SW-280}" r="72" fill="#36925f"/></g><circle cx="${x+30}" cy="${SW-360}" r="40" fill="#7fd99a" opacity=".5"/>`;}
+function trafficLight(x,green){return `<rect x="${x-9}" y="${SW-700}" width="18" height="760" fill="#2b2030"/><rect x="${x-40}" y="${SW-860}" width="80" height="200" rx="18" fill="#2b2030"/>
+  <circle cx="${x}" cy="${SW-820}" r="24" fill="${green?"#5a2a2a":"#ff3d3d"}"/><circle cx="${x}" cy="${SW-700}" r="24" fill="${green?"#4dff8a":"#1f3a28"}"/>${green?`<circle cx="${x}" cy="${SW-700}" r="70" fill="url(#glow)"/>`:`<circle cx="${x}" cy="${SW-820}" r="80" fill="url(#redG)"/>`}`;}
+function street(cx){let s="";
+  s+=`<rect x="-3000" y="${SW-40}" width="9000" height="100" fill="url(#walk)"/>`;
+  for(let x=-3000;x<6000;x+=120) s+=`<path d="M${x} ${SW-40} L${x-40} ${SW+60}" stroke="#c98a78" stroke-width="3" opacity=".6"/>`;
+  s+=`<rect x="-3000" y="${SW+60}" width="9000" height="22" fill="#f1cdb4"/><rect x="-3000" y="${SW+82}" width="9000" height="10" fill="#b77c74"/>`;
+  s+=`<rect x="-3000" y="${SW+92}" width="9000" height="300" fill="url(#road)"/>`;
+  for(let x=-3000;x<6000;x+=260) s+=`<rect x="${x}" y="${RF+20}" width="140" height="10" rx="5" fill="#ffe7b0" opacity=".8"/>`;
+  s+=`<rect x="-3000" y="${RN+36}" width="9000" height="8" fill="#7fe3b0" opacity=".7"/>`;
+  s+=`<rect x="-3000" y="${SW+392}" width="9000" height="20" fill="#f1cdb4"/><rect x="-3000" y="${SW+412}" width="9000" height="400" fill="#e7ad92"/>`;
+  return s;}
+function backdrop(cx,cy,z,t,o={}){
+  let s=`<g transform="translate(${cx*.65} ${cy*.12})" filter="url(#far)">${skyline()}</g>`;
+  s+=`<g transform="translate(${cx*.85} 0)"><circle cx="${2500}" cy="${SW-760}" r="460" fill="url(#sun)"/></g>`;
+  BLD.forEach(b=>{if(b.x<cx+900/z&&b.x+b.w>cx-900/z) s+=building(b);});
+  if(cx+900/z>2860&&cx-900/z<3330) s+=cafe();
+  s+=street(cx);
+  for(let x=-1400;x<5000;x+=760) if(Math.abs(x-cx)<1000/z) s+=(x/760|0)%2?tree(x+60):lampPost(x);
+  s+=trafficLight(2650,o.green);
+  return s;}
+function sunRays(t){let s="";for(let i=0;i<5;i++){const a=-30+i*9+Math.sin(t*.4+i)*1.5; s+=`<path d="M1180 -100 L${600-i*260} 2100 L${760-i*260} 2100 Z" fill="url(#rays)" opacity="${.35+.15*Math.sin(t*.7+i)}"/>`;} return s;}
+
+/* ---------------- props ---------------- */
+function bike(x,g,s,ph,col="#20b8c8"){ /* x = bottom bracket, ph = wheel rotation deg */
+  const P=(px,py)=>[x+px*s,g+py*s], rw=P(-108,-64), fw=P(112,-64), bb=P(0,-56), sd=P(-34,-178), hb=P(84,-206), st=P(-18,-150);
+  const wheel=c=>{let sp="";for(let i=0;i<6;i++){const a=(ph+i*30)*D; sp+=`<path d="M${c[0]-Math.cos(a)*58*s} ${c[1]-Math.sin(a)*58*s} L${c[0]+Math.cos(a)*58*s} ${c[1]+Math.sin(a)*58*s}" stroke="#d8d0c8" stroke-width="${2.5*s}"/>`;}
+    return `<circle cx="${c[0]}" cy="${c[1]}" r="${62*s}" fill="none" stroke="${DK}" stroke-width="${12*s}"/><circle cx="${c[0]}" cy="${c[1]}" r="${55*s}" fill="none" stroke="#9a8f8a" stroke-width="${3*s}"/>${sp}<circle cx="${c[0]}" cy="${c[1]}" r="${7*s}" fill="#d8d0c8"/>`;};
+  const fr=`<path d="M${f(rw)} L${f(bb)} L${f(st)} Z M${f(bb)} L${f(P(76,-180))} L${f(st)} M${f(P(76,-180))} L${f(fw)} M${f(st)} L${f(sd)} M${f(P(76,-180))} L${f(hb)}" stroke="${col}" stroke-width="${11*s}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return {back:wheel(rw)+wheel(fw)+`<g filter="url(#rimD)">${fr}</g><rect x="${sd[0]-30*s}" y="${sd[1]-10*s}" width="${60*s}" height="${16*s}" rx="${8*s}" fill="${DK}"/><path d="M${f(hb)} l${22*s} ${-4*s}" stroke="${DK}" stroke-width="${10*s}" stroke-linecap="round"/>`,
+    bb, hb:[hb[0]+14*s,hb[1]-2*s], sd:[sd[0]+2*s,sd[1]-10*s]};}
+function crank(bk,s,ph,front){const a=ph*D*0.7, r=36*s; const p1=[bk.bb[0]+Math.sin(a)*r,bk.bb[1]+Math.cos(a)*r], p2=[bk.bb[0]-Math.sin(a)*r,bk.bb[1]-Math.cos(a)*r];
+  return {p1,p2,svg:`<circle cx="${bk.bb[0]}" cy="${bk.bb[1]}" r="${18*s}" fill="${DK}"/>${ln([p1,p2],8*s,DK)}`};}
+function legIK(P,tgt){const loc=[(tgt[0]-P.x)/(P.s*P.dir),(tgt[1]-P.y)/P.s]; const r=ik([0,P.bob||0],loc,84,84,-1); return [r[0],r[1]-r[0]];}
+function rider(x,g,s,ph,o={}){const bk=bike(x,g,s,ph,o.col);
+  const P=Object.assign({x:bk.sd[0],y:bk.sd[1],s,dir:1,lean:28,hunch:4,tilt:-14,brow:o.brow??.8,bob:0,fW:bk.hb,bW:[bk.hb[0]-6,bk.hb[1]+4],fBend:-1,bBend:-1},o.P||{});
+  const cr=crank(bk,s,ph); P.lf=legIK(P,cr.p1); P.lb=legIK(P,cr.p2); P.blink=o.blink||0;
+  const r=wfig(P); let face=HELMET+(o.mouth?MOUTH[o.mouth]:MOUTH.frown)+(o.sweat?sweat(o.sweat,o.sweatPh||0):"");
+  return {s:bk.back+cr.svg+r.s+HG(r,P,face),r,P};}
+function lambo(x,g,s,o={}){const T=(d)=>`<g transform="translate(${x} ${g}) scale(${s})">${d}</g>`;
+  const body=`M-410 -66 L-402 -128 Q-330 -150 -230 -160 L-92 -206 Q-20 -212 40 -182 L200 -122 Q382 -108 410 -88 L404 -52 Q398 -40 378 -40 L-388 -40 Q-410 -44 -410 -66 Z`;
+  const win=`M-206 -158 L-92 -197 Q-32 -201 20 -176 L104 -140 L-206 -140 Z`;
+  const wheel=(cx)=>{let sp="";const ph=(o.ph||0);for(let i=0;i<5;i++){const a=(ph+i*72)*D;sp+=`<path d="M${cx} -62 L${cx+Math.cos(a)*44} ${-62+Math.sin(a)*44}" stroke="#d9d4cf" stroke-width="12" stroke-linecap="round"/>`;}
+    return `<circle cx="${cx}" cy="-62" r="66" fill="#141018"/><circle cx="${cx}" cy="-62" r="46" fill="#3a3340"/>${sp}<circle cx="${cx}" cy="-62" r="12" fill="#ffc21a"/>`;};
+  const glint=o.glint!=null?`<clipPath id="lc"><path d="${body}"/></clipPath><g clip-path="url(#lc)"><path d="M${-500+o.glint*1100} -260 l90 0 l-160 260 l-90 0 Z" fill="#fff" opacity=".7"/></g>`:"";
+  return {inner:T(`<path d="${win}" fill="#2a1d33"/><rect x="-200" y="-150" width="300" height="100" fill="#2a1d33"/>`),
+    outer:T(`<ellipse cx="0" cy="-4" rx="430" ry="20" fill="#3a1830" opacity=".45"/><path d="M-330 -40 a70 70 0 0 1 140 0 Z M190 -40 a70 70 0 0 1 140 0 Z" fill="#141018"/>
+      <g filter="url(#rimD)"><path d="${body} ${win}" fill="url(#lam)" fill-rule="evenodd"/></g><path d="${win}" fill="url(#glass)" opacity=".55" stroke="#141018" stroke-width="7"/>
+      <path d="M-380 -100 L380 -96" stroke="#b86a00" stroke-width="4" opacity=".6"/><path d="M-60 -110 L120 -110" stroke="#141018" stroke-width="5" opacity=".6"/>
+      <path d="M380 -96 l26 4 l-4 14 l-30 -2 Z" fill="#fff8d8"/><rect x="-410" y="-108" width="22" height="14" rx="4" fill="#ff3d3d"/>${o.brake?`<ellipse cx="-410" cy="-100" rx="70" ry="40" fill="url(#redG)"/>`:""}
+      ${wheel(-260)}${wheel(260)}${glint}`)};}
+function thought(x,y,k,icon,tail){ if(k<=0) return ""; const sc=EZ.back(clamp(k*1.3)), op=clamp(k*3);
+  let bumps="";for(let i=0;i<9;i++){const a=i/9*Math.PI*2; bumps+=`<circle cx="${Math.cos(a)*118}" cy="${Math.sin(a)*82}" r="${62+hash(i)*14}" fill="#fffaf0"/>`;}
+  let tl=""; if(tail){ [[.2,16],[.42,24],[.66,32]].forEach(([p,r],i)=>{const kk=clamp(k*3-i*.3); const px=lerp(tail[0],x,p),py=lerp(tail[1],y,p); tl+=`<circle cx="${px}" cy="${py}" r="${r*EZ.back(kk)}" fill="#fffaf0" stroke="${DK}" stroke-width="4" opacity="${kk}"/>`;});}
+  return tl+`<g transform="translate(${x} ${y}) scale(${sc})" opacity="${op}"><g filter="url(#bshadow)"><g filter="url(#rimD)">${bumps}<ellipse rx="140" ry="96" fill="#fffaf0"/></g></g>${icon}</g>`;}
+const ICON={
+ bike:`<g transform="scale(.78)"><circle cx="-70" cy="22" r="46" fill="none" stroke="${DK}" stroke-width="10"/><circle cx="74" cy="22" r="46" fill="none" stroke="${DK}" stroke-width="10"/><path d="M-70 22 L-12 22 L-30 -38 Z M-12 22 L48 -40 L-30 -38 M48 -40 L74 22 M-30 -38 L-40 -60 M48 -40 L44 -66 L68 -70" stroke="#20b8c8" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="-62" y="-68" width="44" height="12" rx="6" fill="${DK}"/></g>`,
+ car:`<g transform="scale(.27) translate(0 70)"><path d="M-410 -66 L-402 -128 Q-330 -150 -230 -160 L-92 -206 Q-20 -212 40 -182 L200 -122 Q382 -108 410 -88 L404 -52 Q398 -40 378 -40 L-388 -40 Q-410 -44 -410 -66 Z" fill="#ffc21a" stroke="${DK}" stroke-width="16"/><path d="M-206 -158 L-92 -197 Q-32 -201 20 -176 L104 -140 L-206 -140 Z" fill="#2a1d33"/><circle cx="-260" cy="-50" r="62" fill="${DK}"/><circle cx="260" cy="-50" r="62" fill="${DK}"/><circle cx="-260" cy="-50" r="22" fill="#ffc21a"/><circle cx="260" cy="-50" r="22" fill="#ffc21a"/></g><path d="M86 -50 l10 -22 l10 22 l22 10 l-22 10 l-10 22 l-10 -22 l-22 -10 Z" fill="#ffd84a"/>`,
+ peace:(t)=>`<circle cx="52" cy="-30" r="34" fill="#ffd84a"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*45*D;return `<path d="M${52+Math.cos(a)*44} ${-30+Math.sin(a)*44} L${52+Math.cos(a)*56} ${-30+Math.sin(a)*56}" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/>`}).join("")}
+   <path d="M-74 -10 L-74 46 Q-74 66 -54 66 L-6 66 Q14 66 14 46 L14 -10 Z" fill="#e8484f" stroke="${DK}" stroke-width="8"/><path d="M14 4 Q42 4 42 26 Q42 46 14 44" fill="none" stroke="${DK}" stroke-width="8"/>
+   ${[0,1,2].map(i=>`<path d="M${-52+i*22} ${-22-((t*40+i*14)%30)} q-10 -12 0 -24 q10 -12 0 -24" stroke="#c9b8b0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`).join("")}`,
+ walk:(t)=>{const sw=Math.sin(t*7); return `<g stroke="${DK}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="-58" r="18" fill="${DK}"/><path d="M4 -38 L-2 10"/><path d="M2 -26 L${-26+sw*10} ${-2} M2 -26 L${34-sw*10} -8"/><path d="M-2 10 L${-30+sw*12} 44 L${-44+sw*12} 64 M-2 10 L${24-sw*12} 40 L${40-sw*12} 62"/></g><path d="M-80 -20 L-54 -20 M-90 4 L-60 4 M-80 28 L-56 28" stroke="#e8484f" stroke-width="8" stroke-linecap="round"/>`}
+};
+function wheelchair(x,g,s,roll){ /* x = hip x, facing right */
+  const wc=[x-10*s,g-58*s], a=roll; let sp="";for(let i=0;i<8;i++){const q=(a+i*22.5)*D;sp+=`<path d="M${wc[0]-Math.cos(q)*52*s} ${wc[1]-Math.sin(q)*52*s} L${wc[0]+Math.cos(q)*52*s} ${wc[1]+Math.sin(q)*52*s}" stroke="#cfd6dc" stroke-width="${2.5*s}"/>`;}
+  return {back:`<path d="M${x-40*s} ${g-200*s} L${x-46*s} ${g-82*s} L${x+60*s} ${g-82*s}" stroke="#4a5262" stroke-width="${12*s}" fill="none" stroke-linejoin="round"/><path d="M${x-40*s} ${g-200*s} l-26 -6" stroke="${DK}" stroke-width="${12*s}" stroke-linecap="round"/>`,
+    front:`<circle cx="${wc[0]}" cy="${wc[1]}" r="${58*s}" fill="none" stroke="${DK}" stroke-width="${11*s}"/><circle cx="${wc[0]}" cy="${wc[1]}" r="${48*s}" fill="none" stroke="#9aa4ae" stroke-width="${5*s}"/>${sp}<circle cx="${wc[0]}" cy="${wc[1]}" r="${8*s}" fill="#cfd6dc"/>
+      <path d="M${x+60*s} ${g-82*s} L${x+70*s} ${g-22*s}" stroke="#4a5262" stroke-width="${9*s}"/><circle cx="${x+70*s}" cy="${g-14*s}" r="${14*s}" fill="${DK}"/><path d="M${x+40*s} ${g-82*s} L${x+64*s} ${g-6*s}" stroke="#4a5262" stroke-width="${8*s}"/>`};}
+function table(x,g){return `<g filter="url(#rimD)"><path d="M${x-120} ${g-150} L${x+120} ${g-150} L${x+150} ${g+2} L${x-150} ${g+2} Z" fill="#fff7ea"/></g><path d="M${x-150} ${g+2} L${x+150} ${g+2}" stroke="#e8484f" stroke-width="10"/>${[-90,-30,30,90].map(o=>`<path d="M${x+o} ${g-150} L${x+o*1.25} ${g}" stroke="#f3b3b3" stroke-width="10" opacity=".7"/>`).join("")}<rect x="${x-130}" y="${g-160}" width="260" height="16" rx="8" fill="#2b2030"/>`;}
+function mug(x,y,t,steam=1){return `<g filter="url(#rimD)"><path d="M${x-20} ${y-34} L${x-18} ${y} L${x+18} ${y} L${x+20} ${y-34} Z" fill="#e8484f"/></g><path d="M${x+18} ${y-26} q16 0 14 12 q-2 10 -15 8" stroke="${DK}" stroke-width="5" fill="none"/>`+(steam?[0,1].map(i=>{const p=((t*.6+i*.5)%1);return `<path d="M${x-6+i*12} ${y-40-p*60} q-8 -10 0 -20 q8 -10 0 -20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="${(1-p)*.7*steam}"/>`}).join(""):"");}
+function phone(hx,hy,on,rot=-12,t=0,buzz=0){const bx=buzz?Math.sin(t*90)*3:0;
+  return `<ellipse cx="${hx+10}" cy="${hy-30}" rx="70" ry="60" fill="url(#phG)" opacity="${on}"/><g transform="translate(${hx+bx} ${hy-20}) rotate(${rot})"><rect x="-13" y="-22" width="26" height="44" rx="5" fill="#16171b" stroke="#bfe0ff" stroke-width="3"/></g>`;}
+function badge(x,y,k){if(k<=0)return "";const sc=EZ.back(clamp(k*2));return `<g transform="translate(${x} ${y}) scale(${sc})"><circle r="17" fill="#ff3b4a" stroke="${DK}" stroke-width="3"/><path d="M0 -9 L0 3" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cy="9" r="2.6" fill="#fff"/></g>`;}
+
+/* ---------------- characters ---------------- */
+const WS=.95;
+const WALK1=KF([{t:0,x:360,y:ST(WS),s:WS,dir:1,walk:1,hunch:14,tilt:10,brow:1,lean:-2},{t:1.7,x:470,ez:"lin"},{t:2.15,x:494,walk:0,tilt:-2,ez:"o"},
+  {t:2.7,tilt:-8,hunch:8,brow:1.2},{t:3.3,tilt:-12},{t:4.0,hunch:16,tilt:-4,brow:1.3},{t:4.9}]);
+const WALK2=KF([{t:16.9,x:2640,y:ST(WS,SW+48),s:WS,dir:1,walk:1,hunch:4,tilt:2,brow:.2},{t:21.5,x:3700,ez:"lin"}]);
+function walker(tr,t,mouth,swt){const P=pose(tr,t,.7); const r=wfig(P);
+  return shadow(P.x,P.y+168*P.s,P.s)+backpack(r,P)+r.s+HG(r,P,CAP+MOUTH[mouth]+(swt?sweat(swt,(t*30)%14):""));}
+const bikeX=t=>t<4.9? lerp(-260,1900,Pr(t,.9,2.3)) : 1480+1000*EZ.o(Pr(t,4.9,7.0));
+const bikeV=t=>(bikeX(t+.02)-bikeX(t-.02))/.04;
+const lamX=t=>t<10? lerp(1600,2820,EZ.o(Pr(t,7.6,8.7))) : 2820+1400*EZ.i(Pr(t,16.0,17.3));
+const CS=.9, CX0=3020;
+const CAF=KF([{t:13,x:CX0,y:SW-80,s:CS,dir:1,lean:-4,hunch:4,tilt:6,lf:[90,-90],lb:[86,-86],fR:[60,-120],bR:[54,-100],fBend:1,bBend:1,brow:-.1},
+  {t:14.0},{t:14.6,fR:[40,-170],tilt:-8,lean:-8,ez:"io"},{t:15.3},{t:15.9,fR:[60,-120],tilt:8,lean:-4},
+  {t:17.0},{t:17.4,fR:[88,-70],bR:[70,-74],tilt:-2},                                     /* sets mug down */
+  {t:18.0,tilt:-6,brow:.4},{t:18.6},{t:19.3,x:CX0-170,fR:[-6,-50],bR:[-14,-44],tilt:2,brow:.9,ez:"io"},{t:20.2,hunch:12,tilt:10,brow:1.1},{t:21.5}]);
+
+/* ---------------- shots ---------------- */
+function S1(t,cam){ /* tired walker, cyclist zips past */
+  let s=backdrop(cam.cx,cam.cy,cam.z,t);
+  s+=walker(WALK1,t,"frown",1);
+  const bx=bikeX(t); if(bx>-300&&bx<2000){const R=rider(bx,RN,.92,bx/(62*.92)/D,{mouth:"smile",brow:-.2}); s+=shadow(bx,RN,.92,1.6)+R.s;
+    s+=`<path d="M${bx-260} ${RN-120} l120 0 M${bx-300} ${RN-60} l150 0 M${bx-240} ${RN-180} l90 0" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>`;}
+  if(t>2.7){const P=pose(WALK1,t,.7), r=wfig(P); s+=thought(760,890,Pr(t,3.25,3.75),ICON.bike,[r.C[0]+40,r.C[1]-50]);}
+  return s;}
+function S2wrap(t,cam){return S1(t,cam);}
+function S3(t,cam){ /* cyclist rides, stops, lambo pulls up */
+  let s=backdrop(cam.cx,cam.cy,cam.z,t);
+  const bx=bikeX(t), v=bikeV(t), ph=bx/(62*.92)/D, stop=t>7.0;
+  const L=lambo(lamX(t),RF,1,{ph:lamX(t)/66/D,glint:t>8.7&&t<9.5?Pr(t,8.7,9.4):null,brake:t>8.4});
+  /* driver silhouette inside */
+  const lx=lamX(t), DP=Object.assign({x:lx-70,y:RF-74,s:.62,dir:1,lean:-16,hunch:6,tilt:4,lf:[86,-6],lb:[84,-4],f:[60,40],b:[50,44],brow:-.6}); const dr=wfig(DP);
+  s+=L.inner+dr.s+HG(dr,DP,SHADES+MOUTH.flat)+L.outer;
+  const look=t>8.5, Pm=look?{tilt:-24+Math.sin(t*2)*2,hunch:0,lean:22,eyeY:-4}:{tilt:-14,hunch:4+(stop?Math.sin(t*9)*3:0)};
+  const R=rider(bx,RN,.92,ph,{mouth:look?(t>9.0?"wow":"o"):"pant",sweat:1,sweatPh:(t*24)%14,brow:look?1.1:1,P:Pm});
+  s+=shadow(bx,RN,.92,1.6)+R.s;
+  if(v>200) s+=`<path d="M${bx-240} ${RN-110} l110 0 M${bx-280} ${RN-50} l140 0" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="${clamp(v/900)*.5}"/>`;
+  s+=thought(bx-110,RN-560,Pr(t,9.1,9.55),ICON.car,[R.r.C[0]-10,R.r.C[1]-60]);
+  return s;}
+function S5(t,cam){ /* driver stuck: phone, honks, stress */
+  let s=backdrop(cam.cx,cam.cy,cam.z,t);
+  const lx=2820, L=lambo(lx,RF,1,{brake:1});
+  const k1=Pr(t,11.85,12.2), k2=Pr(t,12.5,12.9);
+  const DP={x:lx-70,y:RF-62,s:.62,dir:1,lean:-24+k2*6,hunch:6,tilt:(t>11.5&&t<11.75?-10:6)-k2*20,lf:[86,-6],lb:[84,-4],brow:1.3,eyeY:-k2*5,bob:0};
+  const head=[DP.x+Math.sin(DP.lean*D)*170*DP.s, DP.y-160*DP.s];
+  DP.fW=[lerp(head[0]+58,head[0]+50,k2), lerp(head[1]+34,head[1]+90,k2)]; DP.fBend=1;
+  DP.bW=[lerp(head[0]-10,head[0]+6,k1*(1-k2)), lerp(head[1]+110,head[1]-24,k1*(1-k2))]; DP.bBend=1;
+  DP.blink=((t%2.9)<.1)?1:0; const dr=wfig(DP);
+  s+=L.inner+dr.s+HG(dr,DP,SHADES+MOUTH[k2>.5?"flat":"frown"]+sweat(1,(t*20)%14))+phone(dr.hf[0],dr.hf[1],1-k2*.6,-14,t,(t>10.5&&t<10.8)||(t>11.0&&t<11.25));
+  s+=L.outer;
+  s+=badge(dr.hf[0]+34,dr.hf[1]-64,Pr(t,10.55,10.8)*(1-Pr(t,12.4,12.6)))+badge(dr.hf[0]+60,dr.hf[1]-30,Pr(t,11.05,11.3)*(1-Pr(t,12.4,12.6)))+badge(dr.hf[0]+16,dr.hf[1]-98,Pr(t,11.25,11.5)*(1-Pr(t,12.4,12.6)));
+  /* cars around, blurred */
+  s+=`<g filter="url(#soft)">`+lambo(lx+1000,RF,1,{brake:1}).outer.replaceAll("url(#lam)","#e8484f")+`</g>`;
+  if(t>11.45&&t<11.9) s+=`<g opacity="${1-Pr(t,11.45,11.9)}"><path d="M${lx-480} ${RF-170} l-40 -30 M${lx-470} ${RF-130} l-56 0 M${lx-480} ${RF-90} l-40 30" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>`;
+  return s;}
+function S6(t,cam){ /* cafe: calm man, driver thinks, lambo leaves, walker passes, wheelchair reveal */
+  let s=backdrop(cam.cx,cam.cy,cam.z,t,{green:t>15.7});
+  const P=pose(CAF,t,2.2); P.blink=(t<17.6)?1:P.blink; P.lf=[90,-90];P.lb=[86,-86];
+  const roll=(CX0-P.x)/(58*CS)/D*-1;
+  const W=wheelchair(P.x,SW,CS,roll); const r=wfig(P);
+  const mouth=t<18.2?"smile":t<19.4?"o":"flat";
+  s+=W.back+shadow(P.x,SW,CS)+r.s+HG(r,P,BEANIE+(t<17.6?happyEyes:"")+MOUTH[mouth])+W.front;
+  /* mug */
+  const onTable=t>17.4; const mx=onTable?CX0+120:(r.hf[0]+r.hb[0])/2+8, my=onTable?SW-160:(r.hf[1]+r.hb[1])/2+14;
+  s+=table(CX0+110,SW)+mug(mx,my,t,onTable?.6:1);
+  /* walker passes in front */
+  if(t>16.9) s+=walker(WALK2,t,"flat",0);
+  /* lambo + driver (until it leaves) */
+  const lx=lamX(t); if(lx<4300){const L=lambo(lx,RF,1,{ph:lx/66/D,brake:t<15.9});
+    const DP={x:lx-70,y:RF-74,s:.62,dir:1,lean:-10,hunch:6,tilt:-16+Math.sin(t*1.3)*2,eyeY:-5,lf:[86,-6],lb:[84,-4],f:[60,40],b:[50,44],brow:1.2}; const dr=wfig(DP);
+    s+=L.inner+dr.s+HG(dr,DP,SHADES+MOUTH.flat)+L.outer;
+    if(t<16.2) s+=thought(2600,1080,Pr(t,14.3,14.8)*(1-Pr(t,15.7,16.0)),ICON.peace(t),[dr.C[0]-6,dr.C[1]-50]);}
+  if(t>19.2) s+=thought(P.x-200,SW-560,Pr(t,19.4,19.9),ICON.walk(t),[r.C[0]-30,r.C[1]-60]);
+  return s;}
+
+const SHOTS=[
+ {a:0,b:2.7,fn:S1,cam:t=>({cx:lerp(610,660,Pr(t,0,2.7)),cy:1400,z:lerp(1.42,1.52,Pr(t,0,2.7))})},
+ {a:2.7,b:4.9,fn:S1,cam:t=>{const k=EZ.i(Pr(t,4.35,4.9)); return {cx:lerp(lerp(580,600,Pr(t,2.7,4.3)),760,k),cy:lerp(1110,890,k),z:lerp(lerp(2.0,2.2,Pr(t,2.7,4.3)),11,k)};}},
+ {a:4.9,b:7.6,fn:S3,cam:t=>({cx:bikeX(t)+110,cy:1450,z:lerp(1.75,1.85,Pr(t,4.9,7.6))})},
+ {a:7.6,b:10.25,fn:S3,cam:t=>{const w=EZ.i(Pr(t,9.9,10.25)); return {cx:lerp(2560,2660,Pr(t,7.6,9.9))+w*900,cy:1420,z:lerp(1.12,1.22,Pr(t,7.6,9.9)),blurX:w*70};}},
+ {a:10.25,b:13.1,fn:S5,cam:t=>{const w=1-EZ.o(Pr(t,10.25,10.6)); return {cx:2745-w*500,cy:1445,z:lerp(4.3,4.7,Pr(t,10.25,13.1)),blurX:w*70};}},
+ {a:13.1,b:21.6,fn:S6,cam:t=>{const k1=EZ.io(Pr(t,15.9,17.0)), k2=EZ.io(Pr(t,18.4,19.6)), k3=Pr(t,19.6,21.6);
+   return {cx:lerp(lerp(2830,3040,k1),2900,k2),cy:lerp(lerp(1330,1240,k1),1210,k2),z:lerp(lerp(1.55,2.4,k1),1.45,k2)+k3*.18};}},
+];
+function camOf(sh,t){const c=sh.cam(t); const sk=1.6; c.cx+=Math.sin(t*1.7)*sk+Math.sin(t*3.1)*sk*.6; c.cy+=Math.cos(t*1.3)*sk;
+  if(t>11.5&&t<11.9){const k=1-Pr(t,11.5,11.9); c.cx+=Math.sin(t*80)*8*k/c.z*3; c.cy+=Math.cos(t*70)*6*k/c.z*3;} return c;}
+function frame(sh,t,extra=""){const c=camOf(sh,t);
+  let s=`<g transform="translate(540 960) scale(${c.z}) translate(${-c.cx} ${-c.cy})">${sh.fn(t,c)}</g>`;
+  s=`<rect width="1080" height="1920" fill="url(#sky)"/>`+s+sunRays(t);
+  if(c.blurX>0.5) s=`<filter id="wb${Math.round(c.blurX)}" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation="${c.blurX.toFixed(1)} 0"/></filter><g filter="url(#wb${Math.round(c.blurX)})">${s}</g>`;
+  return s+extra;}
+function render(t){
+  let s="";
+  if(t<21.6){const i=SHOTS.findIndex(q=>t>=q.a&&t<q.b), sh=SHOTS[i];
+    /* rack focus S5 -> S6 */
+    if(t>12.75&&t<13.45){const k=EZ.io(Pr(t,12.75,13.45)); const A=frame(SHOTS[4],Math.min(t,13.09)), B=frame(SHOTS[5],Math.max(t,13.1));
+      const ba=(k*18).toFixed(1), bb=((1-k)*18).toFixed(1);
+      s=`<filter id="ra"><feGaussianBlur stdDeviation="${ba}"/></filter><filter id="rb"><feGaussianBlur stdDeviation="${bb}"/></filter><g filter="url(#ra)">${A}</g><g filter="url(#rb)" opacity="${k}">${B}</g>`;}
+    else s=frame(sh,t);
+    /* bubble zoom flash S2 -> S3 */
+    const wf=Math.max(Pr(t,4.62,4.9)*(t<4.9), t>=4.9?1-Pr(t,4.9,5.3):0); if(wf>0) s+=`<rect width="1080" height="1920" fill="#fffaf0" opacity="${wf}"/>`;
+    const fb=EZ.io(Pr(t,20.7,21.5)); if(fb>0) s+=`<rect width="1080" height="1920" fill="#000" opacity="${fb}"/>`;
+  } else {
+    s=`<rect width="1080" height="1920" fill="#000"/>`;
+    const k1=EZ.o(Pr(t,21.7,22.5)), k2=EZ.o(Pr(t,24.1,24.9)), out=1-Pr(t,27.0,27.8);
+    s+=`<g opacity="${k1*out}" transform="translate(0 ${(1-k1)*18})">${T_(540,860,"No one is ever satisfied",64,{c:"#f4efe6",w:800})}${T_(540,945,"with what they have.",64,{c:"#f4efe6",w:800})}</g>`;
+    s+=`<g opacity="${k2*out}" transform="translate(0 ${(1-k2)*18})">${T_(540,1090,"Appreciate what you have today.",50,{c:"#ffcf7a",w:700})}</g>`;
+  }
+  s+=T_(540,1880,"@ROBINSMEDIA",26,{c:"#fff",w:800,ls:6,op:.55});
+  document.getElementById("w").innerHTML=s;}
+window.render=render; render(+(new URLSearchParams(location.search).get("t")||0));
+</script></body></html>
