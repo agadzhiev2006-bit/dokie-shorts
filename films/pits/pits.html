@@ -1,0 +1,588 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Osw;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Osw;src:url(fonts/oswald-latin-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#05060b}
+svg{position:absolute;left:0;top:0}
+#grain{position:absolute;inset:-100px;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vig{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<svg id="sv" width="1080" height="1920"><defs>
+ <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060d"/><stop offset=".55" stop-color="#0f1022"/><stop offset=".85" stop-color="#2a1420"/><stop offset="1" stop-color="#3a1a1c"/></linearGradient>
+ <radialGradient id="gMoon" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f1ede4"/><stop offset=".75" stop-color="#d4cbbd"/><stop offset="1" stop-color="#b3a897"/></radialGradient>
+ <radialGradient id="gMG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8dccb" stop-opacity=".35"/><stop offset=".35" stop-color="#a58f7a" stop-opacity=".12"/><stop offset="1" stop-color="#a58f7a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d17"/><stop offset=".35" stop-color="#1d1411"/><stop offset="1" stop-color="#0b0807"/></linearGradient>
+ <linearGradient id="gPit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1214"/><stop offset=".5" stop-color="#0f0b0e"/><stop offset="1" stop-color="#08070a"/></linearGradient>
+ <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6ff" stop-opacity=".16"/><stop offset="1" stop-color="#cfd6ff" stop-opacity=".02"/></linearGradient>
+ <radialGradient id="gTorch" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".5"/><stop offset=".4" stop-color="#ff6a1a" stop-opacity=".16"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gFlame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb648"/><stop offset="1" stop-color="#ff4d12"/></radialGradient>
+ <radialGradient id="gRedG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff1e1e" stop-opacity=".75"/><stop offset=".4" stop-color="#ff1e1e" stop-opacity=".22"/><stop offset="1" stop-color="#ff1e1e" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gSpot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gStone" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#8d8479"/><stop offset="1" stop-color="#4a433d"/></linearGradient>
+ <linearGradient id="gBould" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#7d7369"/><stop offset="1" stop-color="#2f2925"/></linearGradient>
+ <linearGradient id="gBlade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".45" stop-color="#aab2bf"/><stop offset="1" stop-color="#5d6470"/></linearGradient>
+ <radialGradient id="gPool" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#b0101c"/><stop offset=".8" stop-color="#6e0610"/><stop offset="1" stop-color="#3d0308"/></radialGradient>
+ <filter id="gl0" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/><feFlood flood-color="#59d0ff" flood-opacity=".55"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="gl1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/><feFlood flood-color="#b9a3ff" flood-opacity=".5"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b"/><feFlood flood-color="#ff2b2b" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="txg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs><g id="w"></g></svg>
+<div id="vig"></div><div id="grain"></div>
+<svg id="ov" width="1080" height="1920"></svg>
+<script>
+/* ================= helpers ================= */
+const D=Math.PI/180;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), Pr=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,p)=>a+(b-a)*p;
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, eo=x=>1-Math.pow(1-clamp(x),3), ei=x=>clamp(x)**3;
+const eob=x=>{x=clamp(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const L2=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)], A2=(a,b)=>[a[0]+b[0],a[1]+b[1]], S2=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const rotp=(p,a)=>{const c=Math.cos(a*D),s=Math.sin(a*D);return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];};
+const f1=n=>(+n).toFixed(1), P=p=>f1(p[0])+","+f1(p[1]);
+const bez=(a,c,b,k)=>L2(L2(a,c,k),L2(c,b,k),k);
+const T_=(x,y,s,sz,o={})=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${o.a||"middle"}" font-family="Osw,Oswald,Impact,sans-serif" font-weight="${o.w||700}" font-size="${sz}" fill="${o.c||"#fff"}" letter-spacing="${o.ls||0}" opacity="${o.op??1}" ${o.st?`stroke="${o.st}" stroke-width="${o.sw||8}" paint-order="stroke" stroke-linejoin="round"`:""} ${o.f?`filter="${o.f}"`:""}>${s}</text>`;
+
+/* ================= world constants ================= */
+const DUR=29.0;
+const PX=[380,950,1520], FL=1560, TOP=820, HWT=192, HWB=170;
+const halfw=y=>lerp(HWT,HWB,clamp((y-TOP)/(FL-TOP)));
+const ACC=["#59d0ff","#b9a3ff","#ff2b2b"], NAME=["FOCUS","FEAR","ANGER"];
+const ARM1=70, ARM2=66, LEG1=64, LEG2=62, HR=37;
+const SFX=[]; const sfx=(t,k,pan=0,g=1)=>SFX.push([+t.toFixed(3),k,pan,g]);
+const panX=x=>clamp((x-950)/950,-1,1)*.6;
+
+/* ================= IK (elbow/knee always outward from body midline) ================= */
+function ik(S,T,l1,l2,mid){
+  const dx=T[0]-S[0],dy=T[1]-S[1],dd=Math.hypot(dx,dy)||1; let k=1;
+  if(dd>l1+l2-1){k=Math.min(1.14,dd/(l1+l2-1)); l1*=k; l2*=k;}
+  const d=clamp(dd,Math.abs(l1-l2)+.5,l1+l2-.5), ux=dx/dd, uy=dy/dd;
+  const a=(l1*l1-l2*l2+d*d)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-a*a)), bx=S[0]+ux*a, by=S[1]+uy*a;
+  const e1=[bx-uy*h,by+ux*h], e2=[bx+uy*h,by-ux*h];
+  const E=Math.abs(e1[0]-mid)>=Math.abs(e2[0]-mid)?e1:e2;
+  return [E,[S[0]+ux*d,S[1]+uy*d]];}
+
+/* ================= faces (head-local coords) ================= */
+function face(o,fc,t){
+  let s=""; const lx=(o.look||[0,0])[0], ly=(o.look||[0,0])[1];
+  const ex=[-13+lx,13+lx], ey=-1+ly;
+  const E=o.eyes||"dot";
+  ex.forEach((x,i)=>{
+    if(E==="dot") s+=`<circle cx="${x}" cy="${ey}" r="5.2" fill="${fc}"/>`;
+    if(E==="wide") s+=`<circle cx="${x}" cy="${ey-1}" r="9" fill="${fc}"/><circle cx="${x+2}" cy="${ey-3}" r="2.6" fill="#fff"/>`;
+    if(E==="closed") s+=`<path d="M${x-7},${ey-1} Q${x},${ey+5} ${x+7},${ey-1}" stroke="${fc}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    if(E==="dead") s+=`<path d="M${x-7},${ey+1} L${x+7},${ey+1}" stroke="${fc}" stroke-width="4" stroke-linecap="round"/>`;
+    if(E==="squeeze"){const sd=i?-1:1; s+=`<path d="M${x-6*sd},${ey-6} L${x+5*sd},${ey} L${x-6*sd},${ey+6}" stroke="${fc}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;}
+    if(E==="red") s+=`<circle cx="${x}" cy="${ey}" r="22" fill="url(#gRedG)"/><circle cx="${x}" cy="${ey}" r="6.5" fill="#ff2222"/><circle cx="${x}" cy="${ey}" r="2.6" fill="#ffd7d7"/>`;
+  });
+  const B=o.brow;
+  if(B==="angry") ex.forEach((x,i)=>{const sd=i?1:-1; s+=`<path d="M${x-sd*-2+(i?-8:8)},${ey-11} L${x+sd*9},${ey-20}" stroke="${fc}" stroke-width="5" stroke-linecap="round"/>`;});
+  if(B==="worried") ex.forEach((x,i)=>{const sd=i?1:-1; s+=`<path d="M${x+(i?-7:7)},${ey-21} L${x+sd*9},${ey-14}" stroke="${fc}" stroke-width="4.5" stroke-linecap="round"/>`;});
+  if(B==="flat") ex.forEach(x=>{s+=`<path d="M${x-8},${ey-15} L${x+8},${ey-15}" stroke="${fc}" stroke-width="4" stroke-linecap="round"/>`;});
+  const M=o.mouth||"line", my=17+ly, mx=lx*.8;
+  if(M==="line") s+=`<path d="M${mx-9},${my} L${mx+9},${my}" stroke="${fc}" stroke-width="4.5" stroke-linecap="round"/>`;
+  if(M==="frown") s+=`<path d="M${mx-11},${my+3} Q${mx},${my-6} ${mx+11},${my+3}" stroke="${fc}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  if(M==="wavy") s+=`<path d="M${mx-12},${my} l4,-4 l4,4 l4,-4 l4,4 l4,-4 l4,4" stroke="${fc}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(M==="teeth") s+=`<rect x="${mx-14}" y="${my-7}" width="28" height="14" rx="4" fill="${fc}"/><path d="M${mx-11},${my} L${mx+11},${my} M${mx-5},${my-6} L${mx-5},${my+6} M${mx+4},${my-6} L${mx+4},${my+6}" stroke="#e9e5dc" stroke-width="2"/>`;
+  if(M==="scream"){const h=12+Math.sin(t*30)*2; s+=`<ellipse cx="${mx}" cy="${my+2}" rx="11" ry="${h}" fill="${fc}"/><ellipse cx="${mx}" cy="${my+2+h*.5}" rx="6" ry="${h*.35}" fill="#b3121e"/>`;}
+  if(M==="o") s+=`<ellipse cx="${mx}" cy="${my+1}" rx="6" ry="8" fill="${fc}"/>`;
+  if(M==="laugh"){const h=9+Math.abs(Math.sin(t*18+(o.seed||0)))*5; s+=`<path d="M${mx-12},${my-4} L${mx+12},${my-4} Q${mx+10},${my-4+h*1.4} ${mx},${my-4+h*1.4} Q${mx-10},${my-4+h*1.4} ${mx-12},${my-4} Z" fill="${fc}"/>`;}
+  if(M==="grin") s+=`<path d="M${mx-12},${my-2} Q${mx},${my+9} ${mx+12},${my-4}" stroke="${fc}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  if(o.sweat){const k=(t*.9+(o.seed||0))%1; s+=`<path d="M30,${-24+k*26} q-6,10 0,13 q6,-3 0,-13 Z" fill="#cfe9ff" stroke="#111" stroke-width="2" opacity="${1-k*.6}"/>`;}
+  if(o.bleed){const k=clamp(o.bleed); s+=`<path d="M-6,-34 Q-9,${-34+k*20} -7,${-34+k*44}" stroke="#c0111e" stroke-width="5" fill="none" stroke-linecap="round"/>`+(k>.9?`<circle cx="-7" cy="${-34+k*44+4}" r="3.6" fill="#c0111e"/>`:"");}
+  return s;}
+
+/* ================= stickman rig =================
+   pp: {x,y (origin = feet centre), rot, sc, hip, lean, tilt, hL,hR,fL,fR (local targets), face, col, out, fc, band, blood, splat, glow} */
+function rig(pp,t){
+  const hip=pp.hip, lean=pp.lean||0, tilt=pp.tilt||0;
+  const neck=A2(hip,rotp([0,-96],lean)), head=A2(neck,rotp([0,-46],lean+tilt)), sh=A2(neck,rotp([0,10],lean));
+  const mid=hip[0];
+  const [eL,hL]=ik(sh,pp.hL,ARM1,ARM2,mid), [eR,hR]=ik(sh,pp.hR,ARM1,ARM2,mid);
+  const [kL,aL]=ik(hip,pp.fL,LEG1,LEG2,mid), [kR,aR]=ik(hip,pp.fR,LEG1,LEG2,mid);
+  const col=pp.col||"#f2efe8", out=pp.out||"#08080c", fc=pp.fc||"#121216", W=pp.w||17;
+  const pth=pts=>"M"+pts.map(P).join(" L");
+  const stroke=(d,w,c)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const legs=[pth([hip,kL,aL]),pth([hip,kR,aR])], torso=pth([hip,neck]);
+  const arms=[pth([sh,eL,hL]),pth([sh,eR,hR])];
+  let s="";
+  legs.forEach(d=>s+=stroke(d,W+11,out)); s+=stroke(torso,W+17,out);
+  s+=`<circle cx="${f1(head[0])}" cy="${f1(head[1])}" r="${HR+5}" fill="${out}"/>`;
+  // feet nubs
+  [aL,aR].forEach((a,i)=>{const sd=a[0]<mid?-1:1; s+=stroke(pth([a,A2(a,[sd*10,0])]),W+11,out);});
+  legs.forEach(d=>s+=stroke(d,W,col)); s+=stroke(torso,W+6,col);
+  [aL,aR].forEach((a,i)=>{const sd=a[0]<mid?-1:1; s+=stroke(pth([a,A2(a,[sd*10,0])]),W,col);});
+  s+=`<circle cx="${f1(head[0])}" cy="${f1(head[1])}" r="${HR}" fill="${col}"/>`;
+  if(pp.splat) pp.splat.forEach(([u,r])=>{const q=L2(hip,neck,u); s+=`<circle cx="${f1(q[0]+r[0])}" cy="${f1(q[1]+r[1])}" r="${r[2]}" fill="#b0101c"/>`;});
+  // head group (face, band)
+  let hg="";
+  if(pp.band){ const flap=Math.sin(t*9)*6;
+    hg+=`<path d="M-37,-14 Q0,-22 37,-14 L37,-3 Q0,-11 -37,-3 Z" fill="${pp.band}" stroke="${out}" stroke-width="3"/>`+
+        `<path d="M35,-9 Q52,${-4+flap} 66,${4+flap*1.4} M35,-8 Q50,${4+flap*.6} 60,${16+flap}" stroke="${pp.band}" stroke-width="7" fill="none" stroke-linecap="round"/>`;}
+  if(pp.headSplat) hg+=`<path d="M-22,-24 q8,-10 18,-4 q4,8 -4,12 q-10,4 -14,-8 Z" fill="#b0101c" opacity=".9"/>`;
+  hg+=face(pp.face||{},fc,t);
+  s+=`<g transform="translate(${P(head)}) rotate(${f1(lean+tilt)})">${hg}</g>`;
+  // arms on top
+  arms.forEach(d=>s+=stroke(d,W+11,out));
+  [hL,hR].forEach(h=>s+=`<circle cx="${f1(h[0])}" cy="${f1(h[1])}" r="${W*.78+5}" fill="${out}"/>`);
+  arms.forEach(d=>s+=stroke(d,W,col));
+  [hL,hR].forEach(h=>s+=`<circle cx="${f1(h[0])}" cy="${f1(h[1])}" r="${W*.78}" fill="${col}"/>`);
+  // arm blood (forearm then upper arm)
+  if(pp.blood){ [[pp.blood[0],sh,eL,hL],[pp.blood[1],sh,eR,hR]].forEach(([b,S,E,H])=>{ if(b<=0) return;
+      const k1=clamp(b), k2=clamp(b-1);
+      s+=stroke(pth([H,L2(H,E,k1)]),W*.62,"#c0111e");
+      if(k2>0) s+=stroke(pth([E,L2(E,S,k2)]),W*.5,"#a50d18");
+      s+=`<circle cx="${f1(H[0])}" cy="${f1(H[1])}" r="${W*.6}" fill="#c0111e"/>`; }); }
+  if(pp.hold) pp.hold.forEach(([w,item])=>{const h=w?hR:hL; s+=item(h);});
+  const sc=pp.sc||1, rot=pp.rot||0;
+  const toW=p=>A2([pp.x,pp.y],rotp([p[0]*sc,p[1]*sc],rot));
+  const g=`<g transform="translate(${f1(pp.x)} ${f1(pp.y)}) rotate(${f1(rot)}) scale(${sc})"${pp.glow?` filter="url(#${pp.glow})"`:""}>${s}</g>`;
+  return {s:g, head:toW(head), hL:toW(hL), hR:toW(hR), eL:toW(eL), eR:toW(eR), neck:toW(neck), hip:toW(hip)};}
+
+/* standard local helpers */
+const toLocal=(w,o,rot=0,sc=1)=>{const r=rotp(S2(w,o),-rot);return [r[0]/sc,r[1]/sc];};
+
+/* ================= stones ================= */
+function stoneShape(id,r){const n=8;let d="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2, rr=r*(.8+hash(id*13+i)*.32); d+=(i?"L":"M")+f1(Math.cos(a)*rr)+","+f1(Math.sin(a)*rr*.86);}return d+"Z";}
+const SHAPES={}; const shp=(id,r)=>SHAPES[id+"_"+r]||(SHAPES[id+"_"+r]=stoneShape(id,r));
+function stoneSVG(x,y,r,rot,id){return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})"><path d="${shp(id,r)}" fill="url(#gStone)" stroke="#0a0908" stroke-width="4" stroke-linejoin="round"/><path d="M${-r*.45},${-r*.35} Q${-r*.1},${-r*.6} ${r*.3},${-r*.45}" stroke="#bdb3a5" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/></g>`;}
+
+/* ================= crowd ================= */
+const CROWD=[];
+[[60,0],[125,0],[30,1],[95,1],[160,1],
+ [615,0],[668,0],[722,0],[590,1],[645,1],[700,1],
+ [1180,0],[1240,0],[1292,0],[1160,1],[1215,1],[1268,1],
+ [1758,0],[1815,0],[1872,0],[1740,1],[1795,1],[1850,1]].forEach(([x,b],i)=>CROWD.push({x,back:b,seed:hash(i*3+1)*7,i,
+   torch:[0,6,13,20].includes(i)}));
+const thrIdx=x=>CROWD.findIndex(c=>c.x===x);
+
+/* ================= timeline constants ================= */
+const BURY0=6.45, FEAR_GONE=8.25, B_PUSH=9.2, B_EDGE=10.15, CRUSH=10.55, SHATTER=10.62;
+const TWITCH=14.45, EYES=15.15, RISE0=15.55, RISE1=17.15, G0=17.75, GI=.9;
+const BLADES=[1235,1145,1055,965,875];
+const GT=[0,1,2,3,4].map(k=>G0+k*GI), RIMT=G0+5*GI, RIMT2=RIMT+.3, VAULT0=RIMT+.4, VAULT1=VAULT0+1.05;
+const RECOIL=RIMT-.1, ENDW=25.0;
+
+/* ================= poses ================= */
+const IMP={0:[],1:[],2:[]};  // hit impulses per character [t,dir]
+const imp=(p,t)=>{let k=0,dir=0;for(const [th,d] of IMP[p]){const u=t-th; if(u>=0&&u<.5){const e=Math.exp(-u*9)*Math.sin(Math.min(u*20,Math.PI)); if(Math.abs(e)>Math.abs(k)){k=e;dir=d;}}} return [k,dir];};
+
+function poseFocus(t){
+  const br=Math.sin(t*2.2)*1.8, [k,dir]=imp(0,t);
+  const fx={eyes:"closed",brow:"flat",mouth:"line",bleed:Pr(t,5.55,6.6)};
+  if(t>25.9){fx.eyes="dot"; fx.look=[3*eo(Pr(t,25.9,26.4)),-5*eo(Pr(t,25.9,26.4))]; fx.brow="flat";}
+  return {x:PX[0],y:FL,hip:[0,-118+br],lean:k*3*dir,tilt:k*10*dir,hL:[-34,-80+br],hR:[34,-80+br],fL:[-22,0],fR:[22,0],
+    face:fx,band:ACC[0],glow:"gl0",splat:t>9?[[.7,[6,-4,5]]]:null};}
+
+const HEAP=[]; {const n=[8,7,7,6,5,4,3,2]; n.forEach((m,L)=>{const w=(m-1)*40; for(let i=0;i<m;i++) HEAP.push([PX[1]-w/2+i*40+(hash(L*9+i)-.5)*10,FL-22-L*27,L]);});}
+function poseFear(t){
+  const [k,dir]=imp(1,t), tr=Math.sin(t*46)*2.2, sx=tr;
+  const c1=eio(Pr(t,1.7,2.1)), c2=eio(Pr(t,5.3,5.9)), c3=eio(Pr(t,6.5,7.0));
+  let hip=[sx,-118], hL=[-14,-196], hR=[14,-196], fL=[-22,0], fR=[22,0], tilt=0, lean=0;
+  // crouch, hands on head
+  hip=L2(hip,[sx,-82],c1); hL=L2(hL,[-24,-262],c1); hR=L2(hR,[24,-262],c1); fL=L2(fL,[-34,0],c1); fR=L2(fR,[34,0],c1); tilt=lerp(0,12,c1);
+  hip=L2(hip,[sx,-62],c2); hL=L2(hL,[-24,-244],c2); hR=L2(hR,[24,-244],c2); fL=L2(fL,[-46,0],c2); fR=L2(fR,[46,0],c2);
+  hip=L2(hip,[sx,-46],c3); hL=L2(hL,[-22,-226],c3); hR=L2(hR,[22,-226],c3); fL=L2(fL,[-52,0],c3); fR=L2(fR,[52,0],c3); tilt=lerp(tilt,24,c3); lean=lerp(0,-8,c3);
+  // one hand sticks out of the pile at the end
+  const out=eo(Pr(t,8.4,9.0)); if(out>0) hR=L2(hR,[34+Math.sin(t*30)*4,-262+Math.sin(t*23)*3],out);
+  const fx={eyes:t<1.75?"wide":"squeeze",brow:"worried",mouth:t<1.75?"wavy":"frown",sweat:1,seed:1.3};
+  if(t>2.25&&t<3.6) fx.mouth="scream";
+  return {x:PX[1],y:FL,hip,lean:lean+k*4*dir,tilt:tilt+k*12*dir,hL,hR,fL,fR,face:fx,glow:"gl1"};}
+
+/* ANGER: full state machine incl. lying, rising, climbing, vault */
+function poseAnger(t){
+  const br=Math.sin(t*3.4)*3, [k,dir]=imp(2,t);
+  const red=t>=EYES;
+  let fx={eyes:"dot",brow:"angry",mouth:"teeth"};
+  if(red) fx={eyes:"red",brow:"angry",mouth:"teeth"};
+  const base={x:PX[2],y:FL,rot:0,hip:[0,-118+br],lean:k*3*dir,tilt:k*9*dir,hL:[-46,-96+br],hR:[46,-96+br],fL:[-30,0],fR:[30,0],face:fx,band:ACC[2],glow:"gl2"};
+  // shout "IS THAT ALL?!" with fist up
+  const sh=Pr(t,3.75,3.95)*(1-Pr(t,5.0,5.25));
+  if(sh>0){base.hR=L2(base.hR,[58+Math.sin(t*28)*6,-318+Math.cos(t*24)*6],eio(sh)); base.lean-=3*sh; if(t<5.1) fx.mouth="scream";}
+  // screaming up at crowd, both fists
+  const up=eio(Pr(t,8.9,9.25));
+  if(t<CRUSH&&up>0){base.hL=L2(base.hL,[-70+Math.sin(t*26)*5,-316],up); base.hR=L2(base.hR,[70+Math.cos(t*25)*5,-316],up); base.tilt-=8*up; fx.mouth="scream"; fx.look=[0,-4*up];}
+  if(t>=CRUSH-.32&&t<CRUSH){fx.eyes="wide"; fx.mouth="o"; fx.brow="worried";}
+  if(t<CRUSH) return base;
+  // ---- crushed / lying ----
+  const splat=[[.35,[8,4,9]],[.75,[-10,-6,7]],[.55,[12,-10,5]]];
+  const lying={x:PX[2]+104,y:FL-40,rot:-90,hip:[0,-118],lean:0,tilt:-10,hL:[-46,-150],hR:[34,-70],fL:[-36,-8],fR:[24,6],
+    face:{eyes:"dead",mouth:"o"},band:ACC[2],glow:"gl2",splat,headSplat:1};
+  if(t<RISE0){ const fall=eo(Pr(t,CRUSH,CRUSH+.14));
+    if(fall<1){lying.rot=lerp(-20,-90,fall); lying.x=lerp(PX[2],PX[2]+104,fall); lying.y=lerp(FL,FL-40,fall);}
+    if(t>TWITCH){const tw=Math.sin(Pr(t,TWITCH,TWITCH+.5)*Math.PI*3)*(1-Pr(t,TWITCH,TWITCH+.6)); lying.hR=A2(lying.hR,[tw*18,-tw*10]);}
+    if(red){lying.face={eyes:"red",brow:"angry",mouth:"teeth"};}
+    return lying; }
+  // ---- rising out of the pool ----
+  if(t<G0-.35){
+    const a=eio(Pr(t,RISE0,RISE0+.75)), b=eio(Pr(t,RISE0+.75,RISE1));
+    const rot=lerp(-90,-28,a)*(1-b);
+    const ox=lerp(lerp(PX[2]+104,PX[2]+60,a),PX[2],b), oy=lerp(lerp(FL-40,FL,a),FL,b);
+    const o=[ox,oy];
+    const hipY=lerp(lerp(-118,-92,a),-118,b);
+    const pl=[[PX[2]-70,FL-6],[PX[2]+10,FL-6]];
+    let hL=toLocal(pl[0],o,rot), hR=toLocal(pl[1],o,rot);
+    hL=L2(hL,[-46,-96],b); hR=L2(hR,[46,-96],b);
+    const fL=L2([-36,-8],[-30,0],a), fR=L2([24,6],[30,0],a);
+    return {x:ox,y:oy,rot,hip:[0,hipY+br*b],lean:0,tilt:lerp(-6,0,b),hL,hR,fL,fR,face:{eyes:"red",brow:"angry",mouth:"teeth"},band:ACC[2],glow:"gl2",splat,headSplat:1,drip:1};}
+  // ---- climb ----
+  return climbPose(t,splat);
+}
+function bladeGrab(k){const y=BLADES[k], s=k%2?-1:1; return [PX[2]+s*(halfw(y)-92),y-5];}
+const RIM1=[PX[2]+halfw(TOP)-14,TOP-4], RIM2=[PX[2]+halfw(TOP)-62,TOP-4];
+function hipAfter(k){const s=k%2?-1:1; return [PX[2]+s*34+(k>=3?14:0),BLADES[k]+150];}
+function climbPose(t,splat){
+  // hip track
+  let hip=[PX[2],FL-118];
+  for(let k=0;k<5;k++){const a=Pr(t,GT[k]+.05,GT[k]+.62); if(a>0) hip=L2(hip,hipAfter(k),eio(a));}
+  const rimHip=[PX[2]+104,960]; {const a=Pr(t,RIMT2+.02,VAULT0+.15); if(a>0) hip=L2(hip,rimHip,eio(a));}
+  const standW=[PX[2]+236,TOP-118];
+  {const a=Pr(t,VAULT0+.15,VAULT1); if(a>0) hip=bez(rimHip,[PX[2]+170,TOP-190],standW,eio(a));}
+  // hands: sequence of holds
+  const holdsR=[[GT[0],bladeGrab(0)],[GT[2],bladeGrab(2)],[GT[4],bladeGrab(4)],[RIMT,RIM1]];
+  const holdsL=[[GT[1],bladeGrab(1)],[GT[3],bladeGrab(3)],[RIMT2,RIM2]];
+  const handAt=(holds,side)=>{let cur=null,prev=null,tt=-1;
+    for(const [g,p] of holds){ if(t>=g-.36){prev=cur;cur=p;tt=g;} }
+    if(!cur) return null;
+    const a=Pr(t,tt-.36,tt);
+    if(a<1){ const from=prev||A2(hip,[side*46,22]); const c=A2(L2(from,cur,.5),[side*40,-60]); return bez(from,c,cur,eio(a)); }
+    return cur;};
+  let wR=handAt(holdsR,1), wL=handAt(holdsL,-1);
+  if(!wR) wR=A2(hip,[46,22]); if(!wL) wL=A2(hip,[-46,22]);
+  // release on vault
+  const rel=eio(Pr(t,VAULT1-.35,VAULT1+.1));
+  if(rel>0){ wR=L2(wR,A2(hip,[50,24]),rel); wL=L2(wL,A2(hip,[-50,24]),rel); }
+  // feet
+  const kick=Math.sin(t*7);
+  let wFL=A2(hip,[-40+kick*8,108]), wFR=A2(hip,[40-kick*8,112]);
+  if(t<GT[0]+.1){wFL=[PX[2]-30,FL]; wFR=[PX[2]+30,FL];}
+  const st=eio(Pr(t,VAULT1-.3,VAULT1+.05));
+  if(st>0){ wFL=L2(wFL,[standW[0]-32,TOP],st); wFR=L2(wFR,[standW[0]+32,TOP],st); }
+  const o=A2(hip,[0,118]);
+  // blood amount per arm
+  const nR=[GT[0],GT[2],GT[4]].filter(g=>t>g).length, nL=[GT[1],GT[3]].filter(g=>t>g).length;
+  const bl=n=>n*.55;
+  const br=Math.sin(t*5)*3*st;
+  const lean=-Math.sin(Pr(t,G0,RIMT)*Math.PI*5)*4*(1-st);
+  return {x:o[0],y:o[1],rot:0,hip:[0,-118+br],lean,tilt:-lean*1.4,hL:S2(wL,o),hR:S2(wR,o),fL:S2(wFL,o),fR:S2(wFR,o),
+    face:{eyes:"red",brow:"angry",mouth:"teeth",look:t>VAULT1?[Math.sin(t*1.4)*3,0]:[0,-3]},band:ACC[2],glow:"gl2",splat,headSplat:1,
+    blood:[bl(nL)+Pr(t,GT[1],GT[1]+2)*.3,bl(nR)+Pr(t,GT[0],GT[0]+2)*.3],climb:1};}
+
+/* ================= stone schedule ================= */
+const ST=[];
+function headAt(p,t){const pp=[poseFocus,poseFear,poseAnger][p](t); const r=rig(pp,t); return r;}
+let heapN=0;
+function stone(p,tr,cx,mode,opt={}){
+  const c=CROWD[thrIdx(cx)], dirS=c.x<PX[p]?1:-1, scC=c.back?.74:.86;
+  const from=[c.x+dirS*58*scC,TOP-(c.back?18:0)-292*scC];
+  const tf=opt.tf||.5, th=tr+tf, id=ST.length;
+  let tgt, rest, hit=true, r=opt.r||(19+hash(id)*7);
+  if(mode==="heap"){ rest=HEAP[heapN++]||[PX[1]+(hash(id)-.5)*200,FL-240]; tgt=rest; hit=opt.hitFirst||false;
+    if(hit){const R=headAt(1,th); tgt=A2(R.head,[(hash(id+5)-.5)*30,-20]);} }
+  else {
+    const R=headAt(p,th); const pt=opt.body?L2(R.hip,R.neck,.6):R.head;
+    tgt=A2(pt,[(hash(id+2)-.5)*26,(hash(id+7)-.5)*20-8]);
+    const sd=hash(id+9)<.5?-1:1; rest=[PX[p]+sd*(78+hash(id+3)*70),FL-16];
+    if(opt.rest) rest=opt.rest;
+  }
+  if(hit) IMP[p].push([th,dirS]);
+  ST.push({p,tr,tf,th,from,tgt,rest,r,id,hit,c:thrIdx(cx),dirS,spin:(hash(id+4)-.5)*900,restT:th+(hit?.5:0)});
+  sfx(tr-.05,"throw",panX(c.x),.35); sfx(th,hit?"hit":"land",panX(tgt[0]),hit?.85:.55);
+}
+// round 1 (everyone)
+const TH={0:[125,615],1:[722,1180],2:[1292,1758]};
+for(let i=0;i<9;i++){const t=.75+i*.62; if(t<BURY0-.5) stone(1,t,TH[1][i%2],"heap",{hitFirst:i%3!==2});}
+for(let i=0;i<14;i++){const t=1.0+i*.78; if(t<13.2) stone(0,t,TH[0][i%2],"pt",{body:i%3===1});}
+for(let i=0;i<11;i++){const t=.95+i*.7; if(t<8.6) stone(2,t,TH[2][i%2],"pt",{body:i%2===1});}
+// FEAR burial burst
+{const thr=[722,668,1180,1240,645,1215]; for(let i=0;i<31;i++){const t=BURY0-.5+i*.058; stone(1,t,thr[i%thr.length],"heap",{tf:.42+hash(i)*.08,hitFirst:i<6&&i%2===0});}}
+// heavy rain on ANGER before boulder
+for(let i=0;i<5;i++) stone(2,8.75+i*.27,TH[2][i%2],"pt",{body:i%2===0});
+// stones while he climbs (he doesn't care)
+[18.25,19.05,19.95,20.75].forEach((t,i)=>stone(2,t,1758,"pt",{body:i%2===1}));
+// FOCUS keeps taking them late
+[14.0,15.9].forEach((t,i)=>stone(0,t,125+i*490,"pt",{}));
+
+function stonePos(s,t){
+  if(t<s.tr) return null;
+  if(t<s.th){const k=(t-s.tr)/s.tf; const p=L2(s.from,s.tgt,k); p[1]-=Math.sin(k*Math.PI)*170; return [p,s.spin*k];}
+  if(s.hit&&t<s.restT){const k=(t-s.th)/(s.restT-s.th); const p=L2(s.tgt,s.rest,k); p[1]=lerp(s.tgt[1],s.rest[1],k*k)-Math.sin(k*Math.PI)*55; return [p,s.spin*(1+k*.5)];}
+  const st=Pr(t,s.restT,s.restT+.18); const p=[s.rest[0],s.rest[1]-Math.sin(st*Math.PI)*8*(st<1?1:0)];
+  return [p,s.spin*1.5];}
+
+/* thrower arm state */
+function throwArm(ci,t){
+  let best=null;
+  for(const s of ST){ if(s.c!==ci) continue; const u=t-s.tr; if(u>-.38&&u<.3){ if(!best||Math.abs(u)<Math.abs(best.u)) best={u,s}; } }
+  return best;}
+
+/* ================= SFX for scripted events ================= */
+sfx(0,"drone",0,1); sfx(.0,"crowd",0,.6);
+sfx(B_PUSH,"rumble",.3,.8); sfx(B_EDGE,"whoosh",.3,.6); sfx(CRUSH,"crush",.3,1.0); sfx(SHATTER,"shatter",.3,.7);
+sfx(FEAR_GONE,"thud",0,.9); sfx(CRUSH+.3,"silence",0,1);
+[13.6,14.45,15.15,15.9,16.6].forEach((t,i)=>sfx(t,"heart",0,i===2?1.2:.8+i*.05));
+sfx(EYES,"redhit",0,1); sfx(RISE0,"riser",0,.6);
+GT.forEach(g=>{sfx(g,"stab",.35,.9); sfx(g+.08,"squish",.35,.6);});
+sfx(RIMT,"slam",.4,.9); sfx(RIMT2,"slam",.4,.6); sfx(VAULT1,"land",.45,1); sfx(VAULT1+.05,"gasp",.5,.8);
+sfx(ENDW,"boom",0,1);
+
+/* ================= drawing the world ================= */
+const STARS=Array.from({length:90},(_,i)=>[hash(i)*2600-350,hash(i+40)*1300-700,1+hash(i+3)*2.4,hash(i+9)]);
+function sky(t){
+  let s=`<rect x="-900" y="-1700" width="3700" height="2560" fill="url(#gSky)"/>`;
+  STARS.forEach(([x,y,r,o],i)=>{s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="#e8e4ff" opacity="${f1(o*.6*(.5+.5*Math.sin(t*1.7+i)))}"/>`;});
+  s+=`<circle cx="1260" cy="180" r="600" fill="url(#gMG)"/><circle cx="1260" cy="180" r="150" fill="url(#gMoon)"/><circle cx="1215" cy="215" r="24" fill="#b6ab9b" opacity=".55"/><circle cx="1300" cy="140" r="15" fill="#b6ab9b" opacity=".5"/>`;
+  // distant ridge
+  let d="M-900,"+(TOP-70); for(let x=-900;x<=2800;x+=60) d+=` L${x},${f1(TOP-70-Math.abs(Math.sin(x*.004))*110-hash(x)*30)}`; d+=` L2800,${TOP} L-900,${TOP} Z`;
+  s+=`<path d="${d}" fill="#120d14"/>`;
+  return s;}
+function ground(t){
+  let s=`<rect x="-900" y="${TOP}" width="3700" height="2400" fill="url(#gDirt)"/>`;
+  // strata
+  for(let i=0;i<9;i++){const y=TOP+60+i*95+hash(i)*30; let d=`M-900,${f1(y)}`; for(let x=-900;x<=2800;x+=80) d+=` L${x},${f1(y+Math.sin(x*.01+i)*9)}`; s+=`<path d="${d}" stroke="#3a2a22" stroke-width="${3+hash(i+2)*4}" fill="none" opacity=".45"/>`;}
+  for(let i=0;i<70;i++){const x=hash(i+100)*2900-500, y=TOP+40+hash(i+200)*1200, r=6+hash(i+300)*16; s+=`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r)}" ry="${f1(r*.7)}" fill="#3b2c24" opacity=".6"/>`;}
+  // surface lip
+  s+=`<rect x="-900" y="${TOP-6}" width="3700" height="16" fill="#3a2920"/><path d="M-900,${TOP-6} L2800,${TOP-6}" stroke="#6b4a36" stroke-width="3"/>`;
+  // pits
+  PX.forEach((x,p)=>{
+    const d=`M${x-HWT},${TOP} L${x+HWT},${TOP} L${x+HWB},${FL} Q${x+HWB},${FL+22} ${x+HWB-20},${FL+22} L${x-HWB+20},${FL+22} Q${x-HWB},${FL+22} ${x-HWB},${FL} Z`;
+    s+=`<path d="${d}" fill="url(#gPit)"/>`;
+    s+=`<path d="M${x-HWT*.8},${TOP} L${x+HWT*.8},${TOP} L${x+HWB*.95},${FL} L${x-HWB*.95},${FL} Z" fill="url(#gCone)"/>`;
+    s+=`<ellipse cx="${x}" cy="${FL-150}" rx="230" ry="240" fill="url(#gSpot)"/>`;
+    s+=`<path d="M${x-HWT},${TOP} L${x-HWB},${FL}" stroke="#4d372b" stroke-width="5"/><path d="M${x+HWT},${TOP} L${x+HWB},${FL}" stroke="#4d372b" stroke-width="5"/>`;
+    s+=`<rect x="${x-HWB}" y="${FL}" width="${HWB*2}" height="22" fill="#17100d"/><path d="M${x-HWB},${FL} L${x+HWB},${FL}" stroke="#3b2a22" stroke-width="4"/>`;
+  });
+  return s;}
+function blades(t){
+  let s="";
+  PX.forEach((x,p)=>{ BLADES.forEach((y,k)=>{
+    const sd=(k+p)%2?-1:1, sdA=p===2?(k%2?-1:1):sd; const wx=x+sdA*halfw(y);
+    const tip=[wx-sdA*132,y+12], b1=[wx-sdA*8,y-15], b2=[wx-sdA*8,y+13];
+    const glint=Math.max(0,Math.sin(t*1.3+k*1.7+p))**8;
+    s+=`<rect x="${f1(wx-9)}" y="${y-19}" width="18" height="38" rx="4" fill="#3a2a1f" stroke="#050505" stroke-width="3"/>`;
+    s+=`<path d="M${P(b1)} L${P(tip)} L${P(b2)} Z" fill="url(#gBlade)" stroke="#0a0a0d" stroke-width="3.5" stroke-linejoin="round"/>`;
+    s+=`<path d="M${P(A2(b1,[-sdA*10,3]))} L${P(A2(tip,[sdA*16,-3]))}" stroke="#fff" stroke-width="2.5" opacity="${f1(.35+glint*.65)}"/>`;
+    if(p===2&&t>GT[k]){ const bk=Pr(t,GT[k],GT[k]+.6);
+      s+=`<path d="M${P(A2(b1,[-sdA*20,4]))} L${P(L2(A2(b1,[-sdA*20,4]),tip,.75))}" stroke="#c0111e" stroke-width="6" stroke-linecap="round" opacity=".9"/>`;
+      for(let j=0;j<3;j++){const u=((t-GT[k])*1.1+j*.33)%1; const dp=L2(b2,tip,.35+j*.15); s+=`<circle cx="${f1(dp[0])}" cy="${f1(dp[1]+4+u*bk*60)}" r="${f1(3.5*(1-u)+1)}" fill="#c0111e" opacity="${f1(1-u)}"/>`;}
+    }
+  });});
+  return s;}
+
+/* crowd figure */
+function crowdFig(c,t){
+  const sc=c.back?.74:.86, seed=c.seed;
+  let x=c.x;
+  // recoil from ANGER
+  const nearA=c.x>1700, rc=eio(Pr(t,RECOIL,RECOIL+.7));
+  if(nearA) x+=rc*(150+c.i*6);
+  // boulder pushers
+  const push=(c.x===1160||c.x===1215)&&c.back; let pk=0;
+  if(push){pk=eio(Pr(t,B_PUSH-.5,B_PUSH))*(1-eio(Pr(t,B_EDGE+.1,B_EDGE+.5))); x+=eio(Pr(t,B_PUSH,B_EDGE))*80;}
+  const shock = t>RECOIL || (t>EYES+.7 && c.x>1100);
+  const laugh=!shock && t<CRUSH+3.4;
+  const cheer=!shock && t>=CRUSH+.4 && t<EYES;
+  const bob=laugh||cheer?-Math.abs(Math.sin(t*9+seed))*7:0;
+  const sd=(x<PX[0]||(x>PX[0]&&x<PX[1]&&x<(PX[0]+PX[1])/2)||(x>PX[1]&&x<(PX[1]+PX[2])/2))?1:-1; // which pit side they throw to
+  const toPit=(x<=190)?1:(x<760?(x<665?-1:1):(x<1330?(x<1235?-1:1):-1));
+  let hL=[-30,-86], hR=[30,-86], lean=0, tilt=Math.sin(t*9+seed)*(laugh?5:0);
+  if(laugh){hL=[-36+Math.sin(t*9+seed)*4,-150]; hR=[34,-86];}
+  if(cheer){hL=[-64,-312+Math.sin(t*10+seed)*10]; hR=[64,-312+Math.cos(t*11+seed)*10];}
+  let fx={eyes:"dot",mouth:laugh?"laugh":(cheer?"laugh":"grin"),seed};
+  if(shock){fx={eyes:"wide",mouth:"o",brow:"worried"}; hL=[-40,-190]; hR=[40,-190]; lean=nearA?(4+rc*6):0; tilt=nearA?6:0;}
+  if(c.torch && !shock){ hR=[44,-250]; }
+  if(c.torch && shock){ hR=[48,-200]; }
+  const th=throwArm(c.i,t); let held=false;
+  if(th&&!shock){ const u=th.u, side=th.s.dirS>0?1:-1; const handKey=side>0?"R":"L";
+    let hp;
+    if(u<0){hp=L2([side*30,-150],[side*-18,-318],eio(Pr(u,-.38,0))); held=true;}
+    else hp=L2([side*-18,-318],[side*96,-210],eo(Pr(u,0,.16)));
+    if(handKey==="R") hR=hp; else hL=hp; lean=side*(u<0?-4:7);
+  }
+  if(push&&pk>0){hR=L2(hR,[82,-150],pk); hL=L2(hL,[60,-170],pk); lean=lerp(lean,12,pk); fx={eyes:"squeeze",mouth:"teeth",brow:"angry"};}
+  const pp={x,y:TOP-(c.back?16:0),sc,hip:[0,-118+bob],lean,tilt,hL,hR,fL:[-24,0],fR:[24,0],face:fx,col:c.back?"#100e14":"#1b1820",out:"#030304",fc:"#e9e2d6",w:16};
+  if(c.torch) pp.hold=[[1,h=>`<path d="M${P(A2(h,[-4,40]))} L${P(A2(h,[6,-60]))}" stroke="#3b2414" stroke-width="10" stroke-linecap="round"/>`]];
+  if(held&&th){ const side=th.s.dirS>0; pp.hold=(pp.hold||[]).concat([[side?1:0,h=>stoneSVG(h[0],h[1]-6,th.s.r/sc,0,th.s.id)]]);}
+  const r=rig(pp,t);
+  let extra="";
+  if(c.torch){ const tp=A2(r.hR,[6*sc,-62*sc]); const fl=1+Math.sin(t*23+seed)*.12+Math.sin(t*37)*.08;
+    extra+=`<g transform="translate(${P(tp)}) scale(${f1(sc*fl)})"><path d="M-14,8 Q-18,-14 -4,-34 Q-2,-18 6,-24 Q4,-46 10,-60 Q22,-30 16,-6 Q14,10 0,12 Q-10,12 -14,8 Z" fill="url(#gFlame)"/></g>`;}
+  return {s:r.s+extra,torch:c.torch?A2(r.hR,[6*sc,-80*sc]):null,shock};}
+
+/* boulder */
+function boulder(t){
+  if(t<B_PUSH-.6||t>SHATTER+1.2) return "";
+  const R=88;
+  if(t<SHATTER){
+    let x,y,rot;
+    if(t<B_EDGE){const k=eio(Pr(t,B_PUSH,B_EDGE)); x=lerp(1240,PX[2]-HWT+40,k); y=TOP-16-R; rot=k*120;}
+    else {const k=Pr(t,B_EDGE,CRUSH); x=lerp(PX[2]-HWT+40,PX[2]+6,eo(k)); y=lerp(TOP-16-R,FL-150,k*k); rot=120+k*160;}
+    if(t>=CRUSH){const k=Pr(t,CRUSH,SHATTER); x=PX[2]+6; y=lerp(FL-150,FL-R+10,k); rot=280;}
+    return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})"><path d="${shp(999,R)}" fill="url(#gBould)" stroke="#060505" stroke-width="6" stroke-linejoin="round"/><path d="M-40,-30 Q-10,-60 30,-46" stroke="#a39787" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/><path d="M10,-20 l14,18 l-8,22 M-30,20 l20,6" stroke="#1a1614" stroke-width="4" fill="none"/></g>`;}
+  // shatter chunks
+  let s=""; const u=t-SHATTER;
+  for(let i=0;i<7;i++){const a=(i/7)*Math.PI*1.1+Math.PI*.95+hash(i)*.3; const sp=260+hash(i+3)*300;
+    const x=PX[2]+6+Math.cos(a)*sp*u*(1-u*.45), y=Math.min(FL-18,FL-80+(-Math.abs(Math.sin(a))*480*u+1500*u*u));
+    const xx=clamp(x,PX[2]-HWB+30,PX[2]+HWB-30);
+    s+=`<g transform="translate(${f1(xx)} ${f1(y)}) rotate(${f1(u*400*(hash(i)-.5))})"><path d="${shp(990+i,24+hash(i)*14)}" fill="url(#gBould)" stroke="#060505" stroke-width="4"/></g>`;}
+  // dust
+  for(let i=0;i<10;i++){const a=hash(i+50)*Math.PI*2, k=clamp(u/.9); s+=`<circle cx="${f1(PX[2]+Math.cos(a)*140*k)}" cy="${f1(FL-60+Math.sin(a)*40*k-40*k)}" r="${f1(30+50*k)}" fill="#6b5a4c" opacity="${f1((1-k)*.35)}"/>`;}
+  return s;}
+function chunksRest(t){ // shards stay on floor
+  if(t<SHATTER+1.2) return ""; let s="";
+  for(let i=0;i<7;i++){const a=(i/7)*Math.PI*1.1+Math.PI*.95+hash(i)*.3; const sp=260+hash(i+3)*300; const u=1.2;
+    const x=clamp(PX[2]+6+Math.cos(a)*sp*u*(1-u*.45),PX[2]-HWB+30,PX[2]+HWB-30);
+    s+=`<g transform="translate(${f1(x)} ${FL-18}) rotate(${f1(u*400*(hash(i)-.5))})"><path d="${shp(990+i,24+hash(i)*14)}" fill="url(#gBould)" stroke="#060505" stroke-width="4"/></g>`;}
+  return s;}
+
+/* blood pool + drips */
+function pool(t){
+  if(t<CRUSH+.05) return "";
+  const k=eo(Pr(t,CRUSH+.05,CRUSH+2.6)); const shrink=1-.35*eio(Pr(t,RISE0,RISE1));
+  return `<ellipse cx="${PX[2]-10}" cy="${FL+2}" rx="${f1(175*k*shrink)}" ry="${f1(20*k)}" fill="url(#gPool)"/><ellipse cx="${PX[2]-40}" cy="${FL-2}" rx="${f1(60*k)}" ry="${f1(5*k)}" fill="#ff6b6b" opacity=".35"/>`;}
+let JCACHE={};
+function angerJ(t){const key=t.toFixed(2); if(JCACHE[key]) return JCACHE[key]; const r=rig(poseAnger(t),t); return JCACHE[key]=r;}
+function drips(t){
+  let s="";
+  // from elbows / hands during climb
+  if(t>G0&&t<VAULT1+1.5){
+    for(let j=0;j<40;j++){const t0=G0+j*.17+hash(j)*.08; if(t0>VAULT1) break; const u=t-t0; if(u<0||u>.9) continue;
+      const J=angerJ(t0); const src=j%2?(j%4===1?J.eL:J.hL):(j%4===2?J.eR:J.hR);
+      const y=src[1]+18+600*u*u*1.4+60*u; if(y>FL) continue;
+      s+=`<ellipse cx="${f1(src[0]+(hash(j)-.5)*6)}" cy="${f1(y)}" rx="3.6" ry="${f1(5+u*8)}" fill="#c0111e" opacity="${f1(1-u*.6)}"/>`;}
+  }
+  // grab spurts
+  GT.forEach((g,k)=>{const u=t-g; if(u<0||u>.35) return; const p=bladeGrab(k); for(let i=0;i<7;i++){const a=hash(k*10+i)*Math.PI*2; s+=`<circle cx="${f1(p[0]+Math.cos(a)*120*u)}" cy="${f1(p[1]+Math.sin(a)*90*u+200*u*u)}" r="${f1(6*(1-u/.35)+1.5)}" fill="#d0121f"/>`;}});
+  // rising: drips off the body
+  if(t>RISE0&&t<G0+.5){for(let j=0;j<10;j++){const t0=RISE0+j*.18; const u=t-t0; if(u<0||u>.7) continue; const J=angerJ(t0); const src=L2(J.hip,J.neck,hash(j)); const y=src[1]+700*u*u; if(y>FL) continue; s+=`<ellipse cx="${f1(src[0]+(hash(j+3)-.5)*20)}" cy="${f1(y)}" rx="3.5" ry="7" fill="#c0111e"/>`;}}
+  return s;}
+
+/* labels + speech */
+function label(p,t,R){
+  let a=1, col=ACC[p], y=R.head[1]-78, x=R.head[0], extra="";
+  if(p===1){ const g=Pr(t,FEAR_GONE,FEAR_GONE+.4); y=Math.min(y,FL-310); x=PX[1]; if(g>0){col=`rgb(${f1(lerp(185,110,g))},${f1(lerp(163,106,g))},${f1(lerp(255,120,g))})`;} }
+  if(p===2){ if(t>CRUSH&&t<EYES){col="#5a1416";} if(t>=CRUSH&&t<G0){y=Math.min(FL-330,R.head[1]-78); x=PX[2];}
+    if(t>=EYES){const f=Pr(t,EYES,EYES+.3); a=1; col="#ff2b2b";} }
+  if(p===0){}
+  const pop=eob(Pr(t,.25+p*.28,.6+p*.28)); if(pop<=0) return "";
+  const sz=64;
+  let s=`<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(pop)})">`;
+  const glow=!(p===2&&t>CRUSH&&t<EYES)&&!(p===1&&t>FEAR_GONE);
+  s+=T_(0,0,NAME[p],sz,{c:col,ls:5,st:"#050507",sw:10,f:glow?"url(#txg)":""});
+  if(p===1&&t>FEAR_GONE){const g=eo(Pr(t,FEAR_GONE,FEAR_GONE+.3)); s+=`<path d="M-80,-20 L${f1(-80+160*g)},${f1(-20+4*g)}" stroke="#d8d2e6" stroke-width="7" stroke-linecap="round"/>`;}
+  s+=`</g>`; return s;}
+function speech(x,y,txt,col,a,b,t,sz=58){
+  const k=Pr(t,a,a+.22); if(t<a||t>b) return ""; const out=1-Pr(t,b-.2,b);
+  const sc=eob(k)*(1+Math.sin(t*40)*.02);
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(sc)})" opacity="${f1(out)}">${T_(0,0,txt,sz,{c:col,ls:2,st:"#050507",sw:11})}</g>`;}
+
+/* ================= world ================= */
+function world(t){
+  let s=sky(t);
+  // torch glows
+  const C=CROWD.map(c=>crowdFig(c,t));
+  C.forEach(c=>{ if(c.torch){const fl=.9+.1*Math.sin(t*17+c.torch[0]); s+=`<circle cx="${f1(c.torch[0])}" cy="${f1(c.torch[1])}" r="${f1(330*fl)}" fill="url(#gTorch)"/>`;} });
+  s+=ground(t);
+  s+=blades(t);
+  s+=pool(t);
+  const Rf=rig(poseFocus(t),t), Re=rig(poseFear(t),t), Ra=angerJ(t);
+  // ANGER red aura when resurrected
+  if(t>=EYES){const k=Pr(t,EYES,EYES+.4); s+=`<circle cx="${f1(Ra.head[0])}" cy="${f1(Ra.head[1]+60)}" r="${f1(260+Math.sin(t*6)*14)}" fill="url(#gRedG)" opacity="${f1(.35*k)}"/>`;}
+  s+=Rf.s+Re.s;
+  // heap / rest stones behind ANGER? (in front of all chars)
+  let stones="", fly="";
+  ST.forEach(st=>{const q=stonePos(st,t); if(!q) return; const svg=stoneSVG(q[0][0],q[0][1],st.r,q[1],st.id); if(t>=st.restT) stones+=svg; else fly+=svg;});
+  // ANGER is drawn after the floor stones (he lies on them / climbs over them) except heap
+  s+=stones;
+  s+=chunksRest(t);
+  s+=Ra.s;
+  s+=drips(t);
+  // impact flashes
+  ST.forEach(st=>{ if(!st.hit) return; const u=t-st.th; if(u<0||u>.18) return; const k=u/.18;
+    s+=`<g transform="translate(${P(st.tgt)})" opacity="${f1(1-k)}">${[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2+st.id;return `<path d="M${f1(Math.cos(a)*(14+k*30))},${f1(Math.sin(a)*(14+k*30))} L${f1(Math.cos(a)*(26+k*52))},${f1(Math.sin(a)*(26+k*52))}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;}).join("")}</g>`;});
+  s+=boulder(t);
+  // crowd: back row then front
+  CROWD.forEach((c,i)=>{if(c.back) s+=C[i].s;});
+  CROWD.forEach((c,i)=>{if(!c.back) s+=C[i].s;});
+  s+=fly;
+  // labels & speech
+  s+=label(0,t,Rf)+label(1,t,Re)+label(2,t,Ra);
+  s+=speech(PX[1],FL-420,"PLEASE... STOP.","#e6dcff",2.35,3.55,t,54);
+  s+=speech(PX[2],FL-470,"IS THAT ALL?!","#ff3b3b",3.85,5.15,t,60);
+  s+=speech(Ra.head[0],Ra.head[1]-168,"MY TURN.","#ff2b2b",VAULT1+.35,ENDW+.2,t,78);
+  return s;}
+
+/* ================= camera ================= */
+// [start, end, from[cx,cy,z,rot], to, transition-in type, transition dur]
+const SH=[
+ [0.0, 1.75,[950,1180,.70,0],[950,1200,.78,0],"none",0],
+ [1.75,3.6,[950,1430,1.55,-1],[950,1450,1.72,1],"whip",.24],
+ [3.6, 5.2,[1520,1400,1.55,1],[1520,1390,1.75,-1],"whip",.24],
+ [5.2, 6.45,[380,1410,1.85,0],[380,1420,2.05,0],"cut",0],
+ [6.45,8.9,[950,1240,1.0,-2],[950,1330,1.3,1],"zoom",.35],
+ [8.9, 10.35,[1420,1120,.95,1],[1460,1180,1.02,-1],"whip",.26],
+ [10.35,11.8,[1520,1470,1.45,0],[1520,1490,1.55,0],"cut",0],
+ [11.8,13.5,[620,1250,.9,-1],[1250,1260,.9,1],"cut",0],
+ [13.5,15.5,[1470,1480,1.6,0],[1460,1500,2.45,-2],"zoom",.5],
+ [15.5,17.4,[1500,1490,1.5,3],[1520,1450,1.38,-1],"cut",0],
+ [17.4,22.4,"climb","climb","zoom",.4],
+ [22.4,24.75,[1650,900,1.25,-2],"face","whip",.28],
+ [24.75,DUR,[1080,1120,1.0,0],[1080,1160,.62,0],"cut",0]];
+function climbCam(t){const J=angerJ(t); return [J.hip[0]-40,J.hip[1]-90,1.4,Math.sin(t*1.3)*2.2];}
+function faceCam(t){const J=angerJ(t); const k=eio(Pr(t,VAULT1+.1,VAULT1+.9)); return [lerp(1690,J.head[0]-60,k),lerp(900,J.head[1]+120,k),lerp(1.3,2.05,k),lerp(-2,1,k)];}
+function shotCam(i,t){const [a,b,f,to]=SH[i]; const k=Pr(t,a,b);
+  if(f==="climb") return climbCam(t);
+  if(to==="face"){const fc=faceCam(t); const k2=eio(Pr(t,a,a+.9)); return t<VAULT1+.1?[lerp(f[0],1690,k2),lerp(f[1],900,k2),lerp(f[2],1.3,k2),f[3]]:fc;}
+  const e=(i===7)?eio(k):(i===SH.length-1?eo(Pr(t,a,a+1.8)):k); return f.map((v,j)=>lerp(v,to[j],e));}
+function cam(t){
+  let i=SH.findIndex(s=>t>=s[0]&&t<s[1]); if(i<0) i=SH.length-1;
+  let c=shotCam(i,t); const [a,,,,typ,td]=SH[i]; let blur=0;
+  if(i>0&&(typ==="whip"||typ==="zoom")&&t<a+td){ const prev=shotCam(i-1,a-.001); const k=eio(Pr(t,a,a+td)); c=c.map((v,j)=>lerp(prev[j],v,k)); if(typ==="whip") blur=Math.sin(k*Math.PI)*9; }
+  return [c,blur,i];}
+function shake(t){
+  let m=0;
+  ST.forEach(s=>{if(!s.hit)return; const u=t-s.th; if(u>=0&&u<.25) m=Math.max(m,7*(1-u/.25));});
+  [[CRUSH,.7,46],[SHATTER,.5,20],[FEAR_GONE,.4,14],[EYES,.45,22],[RIMT,.35,16],[VAULT1,.45,26],[ENDW,.5,18]].forEach(([a,d,M])=>{const u=t-a; if(u>=0&&u<d) m=Math.max(m,M*(1-u/d)**1.5);});
+  GT.forEach(g=>{const u=t-g; if(u>=0&&u<.3) m=Math.max(m,12*(1-u/.3));});
+  if(t>B_PUSH&&t<B_EDGE) m=Math.max(m,3);
+  if(t>13.5&&t<15.5){[13.6,14.45,15.15].forEach(b=>{const u=t-b; if(u>=0&&u<.2) m=Math.max(m,6*(1-u/.2));});}
+  return m;}
+
+/* ================= overlay ================= */
+function overlay(t){
+  let o="";
+  if(t<1.75){const k=eo(Pr(t,.15,.5))*(1-Pr(t,1.5,1.75)); o+=`<g opacity="${f1(k)}" transform="translate(540 300) scale(${f1(lerp(.92,1,eo(Pr(t,.15,.5))))})">${T_(0,0,"WHO GETS OUT",96,{ls:3,st:"#000",sw:12})}${T_(0,105,"OF THE PIT?",96,{ls:3,c:"#ff2b2b",st:"#000",sw:12})}</g>`;}
+  if(t>ENDW+.9){const k=eo(Pr(t,ENDW+.9,ENDW+1.4)), k2=eob(Pr(t,ENDW+1.5,ENDW+1.85));
+    o+=`<g opacity="${f1(k)}">${T_(540,330,"WHICH ONE",108,{ls:4,st:"#000",sw:12})}</g>`;
+    if(k2>0) o+=`<g transform="translate(540 455) scale(${f1(k2)})">${T_(-20,0,"ARE",108,{ls:4,st:"#000",sw:12,a:"end"})}${T_(0,0,"YOU?",108,{ls:4,c:"#ff2b2b",st:"#000",sw:12,a:"start",f:"url(#txg)"})}</g>`;}
+  // red flash on eyes / slam
+  let fl=0, fc="#fff";
+  [[FEAR_GONE,.25,.35],[CRUSH,.3,.75],[RIMT,.2,.25],[VAULT1,.25,.4],[ENDW,.3,.4]].forEach(([a,d,m])=>{const u=t-a; if(u>=0&&u<d) fl=Math.max(fl,m*(1-u/d));});
+  const ue=t-EYES; let rf=0; if(ue>=0&&ue<.5) rf=.65*(1-ue/.5);
+  if(fl>0) o+=`<rect width="1080" height="1920" fill="#fff" opacity="${f1(fl)}"/>`;
+  if(rf>0) o+=`<rect width="1080" height="1920" fill="#ff1010" opacity="${f1(rf)}"/>`;
+  if(t<.18) o+=`<rect width="1080" height="1920" fill="#000" opacity="${f1(1-t/.18)}"/>`;
+  const fo=Pr(t,DUR-.5,DUR); if(fo>0) o+=`<rect width="1080" height="1920" fill="#000" opacity="${f1(fo)}"/>`;
+  return o;}
+
+/* ================= render ================= */
+function render(t){
+  JCACHE={};
+  const [[cx,cy,z,rot],blur,si]=cam(t); const m=shake(t);
+  const hx=Math.sin(t*1.7)*5+Math.sin(t*.9)*4, hy=Math.cos(t*1.3)*5;
+  const sx=(Math.sin(t*91)+Math.sin(t*57)*.6)*m, sy=(Math.cos(t*79)+Math.cos(t*43)*.6)*m;
+  document.getElementById("w").innerHTML=`<g transform="translate(${f1(540+sx+hx)} ${f1(960+sy+hy)}) rotate(${f1(rot+sx*.04)}) scale(${z.toFixed(4)}) translate(${f1(-cx)} ${f1(-cy)})">${world(t)}</g>`;
+  document.getElementById("ov").innerHTML=overlay(t);
+  // grade: desaturated "dead" section, back to colour on red eyes
+  const des=(t>11.8&&t<EYES)?eio(Pr(t,13.4,13.9)):0;
+  const sv=document.getElementById("sv");
+  sv.style.filter=`${blur>0.3?`blur(${blur.toFixed(1)}px) `:""}saturate(${f1(1-des*.8)}) brightness(${f1(1-des*.12)})`;
+  // heartbeat vignette
+  let hb=0; [13.6,14.45,15.15].forEach(b=>{const u=t-b; if(u>=0&&u<.4) hb=Math.max(hb,1-u/.4);});
+  const vg=.62+hb*.25+(t>=EYES&&t<G0?.08:0);
+  document.getElementById("vig").style.background=`radial-gradient(105% 72% at 50% 50%,transparent 45%,rgba(${t>=EYES?"40,0,0":"0,0,0"},${vg.toFixed(2)}) 100%)`;
+  document.getElementById("grain").style.backgroundPosition=`${Math.floor(hash(Math.floor(t*30))*220)}px ${Math.floor(hash(Math.floor(t*30)+7)*220)}px`;
+}
+window.render=render; window.SFXEV=SFX; window.DUR=DUR;
+render(+(new URLSearchParams(location.search).get("t")||0));
+</script></body></html>
