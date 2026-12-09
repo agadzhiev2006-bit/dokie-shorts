@@ -1,0 +1,58 @@
+/* ---------------- IK with natural bend ----------------
+   angles: 0 = straight down, positive = toward +x (forward).
+   knees: shin angle <= thigh angle (knee points forward)
+   elbows: forearm angle >= upper angle (elbow points back)          */
+const angOf=(dx,dy)=>Math.atan2(dx,-dy)/D;
+function ik2(S,T,l1,l2,kind){ // S,T 2D [x,y]; returns [elbow, end]
+  let dx=T[0]-S[0],dy=T[1]-S[1],d=Math.hypot(dx,dy)||1e-6; const dd=clamp(d,Math.abs(l1-l2)+1e-3,l1+l2-1e-3);
+  const base=angOf(dx,dy), a=Math.acos(clamp((l1*l1+dd*dd-l2*l2)/(2*l1*dd),-1,1))/D;
+  const cand=[base+a,base-a].map(u=>{const E=[S[0]+Math.sin(u*D)*l1,S[1]-Math.cos(u*D)*l1]; const v=angOf(T[0]-E[0],T[1]-E[1]); return {u,E,v};});
+  const ok=c=>kind==="leg"?(c.v<=c.u+1e-6):(c.v>=c.u-1e-6);
+  const c=ok(cand[0])?cand[0]:cand[1];
+  const E=c.E, end=[E[0]+Math.sin(c.v*D)*l2,E[1]-Math.cos(c.v*D)*l2];
+  return [E,end];}
+
+/* ---------------- puppet ---------------- */
+const TOR=.62, NK=.08, HRAD=.21, TH=.47, SH=.47, UA=.33, FA=.31, LW=.088;
+const dirv=a=>[Math.sin(a*D),-Math.cos(a*D)];
+/* pose: {hipY, lean, tilt, legs:[{a,b}|{T}], arms:[{u,e}|{T}], hipX} local 2D; returns joints local 2D */
+function skel(P){
+  const hip=[P.hipX||0,P.hipY], la=P.lean*D;
+  const neck=[hip[0]+Math.sin(la)*TOR,hip[1]+Math.cos(la)*TOR];
+  const ha=(P.lean+(P.tilt||0))*D;
+  const head=[neck[0]+Math.sin(ha)*(NK+HRAD),neck[1]+Math.cos(ha)*(NK+HRAD)];
+  const sh=[hip[0]+Math.sin(la)*(TOR-.05),hip[1]+Math.cos(la)*(TOR-.05)];
+  const legs=P.legs.map(L=>{ if(L.T){const [K,A]=ik2(hip,L.T,TH,SH,"leg"); return [hip,K,A];}
+     const k=dirv(L.a), K=[hip[0]+k[0]*TH,hip[1]+k[1]*TH], s=dirv(L.a-L.b), A=[K[0]+s[0]*SH,K[1]+s[1]*SH]; return [hip,K,A];});
+  const arms=P.arms.map(A=>{ if(A.T){const [E,Hn]=ik2(sh,A.T,UA,FA,"arm"); return [sh,E,Hn];}
+     const k=dirv(A.u), E=[sh[0]+k[0]*UA,sh[1]+k[1]*UA], s=dirv(A.u+A.e), Hn=[E[0]+s[0]*FA,E[1]+s[1]*FA]; return [sh,E,Hn];});
+  return {hip,neck,head,sh,legs,arms,ha:P.lean+(P.tilt||0)};}
+/* support: lift so lowest foot/knee/hand touches the floor (unless P.free) */
+function ground(J,P){ if(P.free) return J; let m=1e9; J.legs.forEach(l=>l.forEach(p=>m=Math.min(m,p[1]))); J.arms.forEach(a=>m=Math.min(m,a[2][1])); m=Math.min(m,J.head[1]-HRAD);
+  const dy=(P.floorPad||.035)-m; const mv=p=>{p[1]+=dy;}; [J.hip,J.neck,J.head,J.sh].forEach(mv); J.legs.forEach(l=>l.forEach(mv)); J.arms.forEach(a=>a.forEach(mv)); return J;}
+
+function runPose(ph,k=1,lean=14){ // ph radians
+  const L=i=>{const p=ph+i*Math.PI; const a=40*k*Math.sin(p); const b=12+100*k*Math.pow(Math.max(0,Math.cos(p+.45)),1.4)+10*k*Math.max(0,-Math.sin(p)); return {a,b};};
+  const A=i=>{const p=ph+i*Math.PI; return {u:-48*k*Math.sin(p),e:85+12*Math.sin(p)};};
+  return {hipY:1,lean:lean*k+2,tilt:-6*k,legs:[L(0),L(1)],arms:[A(1),A(0)]};}
+function walkPose(ph,lean=8){
+  const L=i=>{const p=ph+i*Math.PI; return {a:24*Math.sin(p),b:6+42*Math.pow(Math.max(0,Math.cos(p+.5)),1.5)};};
+  const A=i=>{const p=ph+i*Math.PI; return {u:-20*Math.sin(p),e:28};};
+  return {hipY:1,lean,tilt:14,legs:[L(0),L(1)],arms:[A(1),A(0)]};}
+function mixPose(A,B,k){ if(k<=0) return A; if(k>=1) return B;
+  const m=(x,y)=>typeof x==="number"?lerp(x,y,k):x;
+  const lim=(a,b,kind)=>{ if(a.T||b.T){ const ta=a.T||null, tb=b.T||null; if(ta&&tb) return {T:[lerp(ta[0],tb[0],k),lerp(ta[1],tb[1],k)]}; return k<.5?a:b;}
+     return kind==="leg"?{a:lerp(a.a,b.a,k),b:lerp(a.b,b.b,k)}:{u:lerp(a.u,b.u,k),e:lerp(a.e,b.e,k)};};
+  return {hipY:m(A.hipY,B.hipY),hipX:lerp(A.hipX||0,B.hipX||0,k),lean:m(A.lean,B.lean),tilt:lerp(A.tilt||0,B.tilt||0,k),
+    legs:A.legs.map((l,i)=>lim(l,B.legs[i],"leg")),arms:A.arms.map((a,i)=>lim(a,B.arms[i],"arm")),free:k<.5?A.free:B.free,floorPad:lerp(A.floorPad||.035,B.floorPad||.035,k)};}
+const SET={hipY:.75,lean:72,tilt:-40,legs:[{a:70,b:125},{a:-25,b:30}],arms:[{u:12,e:4},{u:6,e:2}]};
+const PRONE={hipY:.12,lean:92,tilt:-14,legs:[{a:-86,b:4},{a:-92,b:10}],arms:[{u:60,e:30},{u:140,e:10}],floorPad:.06};
+const PUSH={hipY:.5,lean:62,tilt:-28,legs:[{a:-70,b:20},{a:-60,b:30}],arms:[{u:-6,e:8},{u:4,e:6}]};
+const KNEEL={hipY:.5,lean:8,tilt:-4,legs:[{a:2,b:92},{a:-4,b:88}],arms:[{u:-20,e:40},{u:10,e:50}]};
+function crawlPose(ph){ // hands and knees, alternating
+  const L=i=>{const p=ph+i*Math.PI; return {a:-4+16*Math.sin(p),b:92+8*Math.sin(p)};};
+  const A=i=>{const p=ph+i*Math.PI+Math.PI; const lift=Math.max(0,Math.sin(p)); return {u:16+22*Math.sin(p)+18*lift,e:-6+40*lift};};
+  return {hipY:.5,lean:70,tilt:-36,legs:[L(0),L(1)],arms:[A(0),A(1)]};}
+const STAND={hipY:1,lean:2,tilt:0,legs:[{a:6,b:4},{a:-6,b:4}],arms:[{u:-10,e:30},{u:12,e:30}]};
+const VICT={hipY:1,lean:-6,tilt:-18,legs:[{a:12,b:4},{a:-10,b:4}],arms:[{u:162,e:8},{u:-158,e:-8}]};
+

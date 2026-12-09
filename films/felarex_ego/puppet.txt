@@ -1,0 +1,63 @@
+/* ---------------- drawing primitives ---------------- */
+function line3(pts,width,col,glow){ g.beginPath(); pts.forEach((p,i)=>{const q=pj(p); i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);}); g.lineWidth=width; g.strokeStyle=col; g.stroke();}
+function drawPuppet(S,t,refl=false){
+  const {J,w}=jointsW(S); const s=pj(w(J.hip)).s; const acc=ACC[S.k];
+  const my=p=>refl?[p[0],-p[1]*.42]:p;
+  const W_=p=>w(my(p));
+  const lw=LW*s, out="#06060a";
+  g.lineCap="round"; g.lineJoin="round";
+  const far=[J.legs[1],J.arms[1]], near=[J.legs[0],J.arms[0]];
+  const seg=(pts,dz,col,wid)=>{g.beginPath(); pts.forEach((p,i)=>{const q=pj(w(my(p),dz)); i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);}); g.lineWidth=wid; g.strokeStyle=col; g.stroke();};
+  const foot=(l,dz,col,wid)=>{const A=l[2]; seg([A,[A[0]+.11,A[1]-.01]],dz,col,wid);};
+  // glow pass
+  if(!refl){ g.save(); g.shadowColor=acc; g.shadowBlur=26*(s/300); }
+  // far limbs (behind body), slightly grey
+  [J.legs[1]].forEach(l=>{seg(l,.06,out,lw*1.55); foot(l,.06,out,lw*1.55);});
+  seg(J.arms[1],.06,out,lw*1.5);
+  [J.legs[1]].forEach(l=>{seg(l,.06,"#b9b9c4",lw); foot(l,.06,"#b9b9c4",lw);});
+  seg(J.arms[1],.06,"#b9b9c4",lw*.92);
+  // torso + head
+  seg([J.hip,J.neck],0,out,lw*1.95); seg([J.hip,J.neck],0,"#f3f2ee",lw*1.4);
+  const hc=pj(w(my(J.head))), hr=HRAD*hc.s;
+  g.beginPath(); g.arc(hc.x,hc.y,hr+lw*.32,0,7); g.fillStyle=out; g.fill();
+  g.beginPath(); g.arc(hc.x,hc.y,hr,0,7); g.fillStyle="#f6f5f1"; g.fill();
+  if(!refl){g.restore(); g.save();}
+  // headband + ribbon
+  const ha=J.ha*D*(refl?-1:1);
+  if(!refl) drawBand(hc,hr,ha,acc,S,t);
+  // face
+  if(!refl) drawFace(hc,hr,ha,S.face,t,S);
+  if(S.extra.headSplat&&!refl){g.fillStyle="#b8101c"; g.beginPath(); g.ellipse(hc.x-hr*.3,hc.y-hr*.45,hr*.32,hr*.2,-.4,0,7); g.fill();}
+  if(S.extra.splat&&!refl){ [[.4,.03],[.7,-.03]].forEach(([u,o])=>{const p=pj(w(my([lerp(J.hip[0],J.neck[0],u)+o,lerp(J.hip[1],J.neck[1],u)]),-.05)); g.fillStyle="#b8101c"; g.beginPath(); g.arc(p.x,p.y,lw*.5,0,7); g.fill();});}
+  // near limbs
+  if(!refl){ g.shadowColor=acc; g.shadowBlur=22*(s/300); }
+  near.forEach(l=>{seg(l,-.06,out,lw*1.55);}); foot(J.legs[0],-.06,out,lw*1.55);
+  near.forEach(l=>{seg(l,-.06,"#f6f5f1",lw);}); foot(J.legs[0],-.06,"#f6f5f1",lw);
+  // hands
+  [[J.arms[1],.06,"#b9b9c4"],[J.arms[0],-.06,"#f6f5f1"]].forEach(([a,dz,c])=>{const q=pj(w(my(a[2]),dz)); g.beginPath(); g.arc(q.x,q.y,lw*.78,0,7); g.fillStyle=out; g.fill(); g.beginPath(); g.arc(q.x,q.y,lw*.55,0,7); g.fillStyle=c; g.fill();});
+  if(!refl) g.restore();
+  // blood on forearms
+  if(S.extra.blood&&!refl){ [[J.arms[1],.06,S.extra.blood[1]],[J.arms[0],-.06,S.extra.blood[0]]].forEach(([a,dz,b])=>{ if(b<=0) return;
+      const k1=clamp(b), k2=clamp(b-1); const E=a[1],Hn=a[2],Sh=a[0];
+      seg([Hn,[lerp(Hn[0],E[0],k1),lerp(Hn[1],E[1],k1)]],dz,"#c3101c",lw*.6);
+      if(k2>0) seg([E,[lerp(E[0],Sh[0],k2),lerp(E[1],Sh[1],k2)]],dz,"#a00c16",lw*.45);
+      const q=pj(w(Hn,dz)); g.beginPath(); g.arc(q.x,q.y,lw*.5,0,7); g.fillStyle="#c3101c"; g.fill(); }); }
+  return {J,w,hc,hr,s};
+}
+function drawBand(hc,hr,ha,acc,S,t){
+  const c=Math.cos(ha), sn=Math.sin(ha);
+  const R=(px,py)=>[hc.x+(px*c+py*sn)*hr, hc.y+(-px*sn+py*c)*hr]; // head-local (x fwd, y down)
+  g.save();
+  g.beginPath(); const a=R(-1.02,-.42), b=R(1.0,-.5), b2=R(1.0,-.22), a2=R(-1.02,-.12);
+  g.moveTo(...a); g.quadraticCurveTo(...R(0,-.62),...b); g.lineTo(...b2); g.quadraticCurveTo(...R(0,-.34),...a2); g.closePath();
+  g.fillStyle=acc; g.fill(); g.lineWidth=hr*.06; g.strokeStyle="#06060a"; g.stroke();
+  // ribbons trailing behind (-x), wave with speed
+  const sp=clamp(S.v/7,0.15,1.2), N=14, base=R(-1.0,-.28);
+  for(const [off,len,ph] of [[0,1,0],[.14,.82,1.3]]){
+    const pts=[]; for(let i=0;i<=N;i++){const u=i/N; const wav=Math.sin(t*14*sp+u*5.5+ph)*hr*.32*u*(.4+sp);
+      pts.push([base[0]-u*hr*2.9*len*(.45+sp*.6), base[1]+u*hr*(.25+off*3)+wav+u*u*hr*(1.2-sp)]);}
+    g.beginPath(); pts.forEach((p,i)=>{i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});
+    g.lineWidth=hr*.2; g.strokeStyle=acc; g.lineCap="round"; g.stroke();
+  }
+  g.restore();
+}
